@@ -1,23 +1,28 @@
+
 <!DOCTYPE html>
 <html lang="sw">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GreenGrow Nursery | Miche Bora na Kilimo Biashara</title>
+
 <style>
 * { box-sizing: border-box; scroll-behavior: smooth; }
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
   background: #f5f8f3;
   color: #263528;
 }
+
 header {
   background: #14532d;
   color: white;
   padding: 18px 16px;
   text-align: center;
 }
+
 header h1 { margin: 0; font-size: 26px; }
 header p { margin: 4px 0 0 0; font-size: 14px; }
 
@@ -32,17 +37,20 @@ header p { margin: 4px 0 0 0; font-size: 14px; }
   z-index: 1000;
   box-shadow: 0 2px 6px #00000012;
 }
+
 .brand-name {
   font-weight: bold;
   color: #14532d;
   font-size: 15px;
   text-decoration: none;
 }
+
 .top-controls {
   display: flex;
   align-items: center;
   gap: 14px;
 }
+
 .icon-btn {
   background: none;
   border: none;
@@ -53,6 +61,7 @@ header p { margin: 4px 0 0 0; font-size: 14px; }
   justify-content: center;
   color: #111827;
 }
+
 .avatar-badge {
   width: 38px;
   height: 38px;
@@ -74,9 +83,9 @@ header p { margin: 4px 0 0 0; font-size: 14px; }
   padding: 10px 18px 14px 18px;
   border-bottom: 1px solid #e5e7eb;
 }
-.search-drawer.open {
-  display: block;
-}
+
+.search-drawer.open { display: block; }
+
 .search-drawer input {
   width: 100%;
   max-width: 600px;
@@ -95,12 +104,14 @@ header p { margin: 4px 0 0 0; font-size: 14px; }
   text-align: center;
   border-bottom: 1px solid #e5e7eb;
 }
+
 .nav-menu.open {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 14px;
 }
+
 .nav-menu a {
   color: #14532d;
   text-decoration: none;
@@ -109,28 +120,31 @@ header p { margin: 4px 0 0 0; font-size: 14px; }
   padding: 6px 10px;
   border-radius: 6px;
 }
-.nav-menu a:hover {
-  background: #dcfce7;
-}
+
+.nav-menu a:hover { background: #dcfce7; }
 
 .hero {
   padding: 40px 20px;
   background: #dcfce7;
 }
+
 .hero-header {
   text-align: center;
   max-width: 850px;
   margin: 0 auto 28px auto;
 }
+
 .hero-header h2 {
   font-size: 28px;
   color: #14532d;
   margin-bottom: 10px;
 }
+
 .hero-header p {
   line-height: 1.7;
   font-size: 16px;
 }
+
 .info-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -138,6 +152,7 @@ header p { margin: 4px 0 0 0; font-size: 14px; }
   max-width: 1100px;
   margin: 0 auto;
 }
+
 .info-card {
   background: #ffffff;
   padding: 20px;
@@ -145,14 +160,17 @@ header p { margin: 4px 0 0 0; font-size: 14px; }
   box-shadow: 0 2px 9px #00000012;
   text-align: left;
 }
+
 .info-card h3 {
   color: #166534;
   margin-top: 0;
 }
+
 .info-card p {
   line-height: 1.6;
   margin-bottom: 0;
 }
+
 .btn {
   display: inline-block;
   background: #15803d;
@@ -163,24 +181,27 @@ header p { margin: 4px 0 0 0; font-size: 14px; }
   margin-top: 10px;
   font-weight: bold;
 }
-.btn:hover {
-  background: #14532d;
-}
+
+.btn:hover { background: #14532d; }
+
 section {
   padding: 32px 18px;
   max-width: 1150px;
   margin: 0 auto;
 }
+
 h2 {
   text-align: center;
   color: #14532d;
   margin-bottom: 20px;
 }
+
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 18px;
 }
+
 .card {
   background: white;
   padding: 20px;
@@ -188,19 +209,21 @@ h2 {
   text-align: center;
   box-shadow: 0 2px 9px #00000012;
 }
+
 .card h3 {
   color: #166534;
   margin-top: 0;
 }
+
 .card .price {
   font-size: 19px;
   font-weight: bold;
   color: #14532d;
   margin: 10px 0 4px 0;
 }
-.card p {
-  line-height: 1.6;
-}
+
+.card p { line-height: 1.6; }
+
 .contact-box {
   background: white;
   padding: 28px 20px;
@@ -212,6 +235,7 @@ h2 {
   justify-content: center;
   gap: 14px;
 }
+
 .contact-btn {
   display: inline-block;
   color: white;
@@ -221,15 +245,11 @@ h2 {
   font-weight: bold;
   font-size: 15px;
 }
-.wa-btn {
-  background: #25D366;
-}
-.sms-btn {
-  background: #0284c7;
-}
-.email-btn {
-  background: #14532d;
-}
+
+.wa-btn { background: #25D366; }
+.sms-btn { background: #0284c7; }
+.email-btn { background: #14532d; }
+
 footer {
   background: #14532d;
   color: white;
@@ -239,6 +259,7 @@ footer {
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -250,27 +271,38 @@ footer {
   <a href="#home" class="brand-name">GreenGrow</a>
 
   <div class="top-controls">
-    <button type="button" class="icon-btn" aria-label="Tafuta" onclick="toggleSearch()">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+
+    <button type="button" class="icon-btn"
+    aria-label="Tafuta" onclick="toggleSearch()">
+      <svg width="22" height="22" viewBox="0 0 24 24"
+      fill="none" stroke="currentColor" stroke-width="2.2"
+      stroke-linecap="round" stroke-linejoin="round">
         <circle cx="11" cy="11" r="7"></circle>
         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
       </svg>
     </button>
 
-    <a href="#home" class="avatar-badge" aria-label="Wasifu">D</a>
+    <a href="#home" class="avatar-badge"
+    aria-label="Wasifu">D</a>
 
-    <button type="button" class="icon-btn" aria-label="Menyu" onclick="toggleMenu()">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+    <button type="button" class="icon-btn"
+    aria-label="Menyu" onclick="toggleMenu()">
+      <svg width="24" height="24" viewBox="0 0 24 24"
+      fill="none" stroke="currentColor" stroke-width="2.2"
+      stroke-linecap="round">
         <line x1="3" y1="6" x2="21" y2="6"></line>
         <line x1="3" y1="12" x2="21" y2="12"></line>
         <line x1="3" y1="18" x2="21" y2="18"></line>
       </svg>
     </button>
+
   </div>
 </div>
 
 <div class="search-drawer" id="searchDrawer">
-  <input type="text" id="searchInput" placeholder="Tafuta bidhaa au huduma..." onkeyup="filterItems()">
+  <input type="text" id="searchInput"
+  placeholder="Tafuta bidhaa au huduma..."
+  onkeyup="filterItems()">
 </div>
 
 <nav class="nav-menu" id="navMenu">
@@ -281,34 +313,61 @@ footer {
 </nav>
 
 <div class="hero" id="home">
+
   <div class="hero-header">
     <h2>Karibu GreenGrow Nursery</h2>
-    <p>Tunatoa miche bora yenye afya na suluhisho za kilimo cha kisasa kwa wakulima, bustani, na maeneo ya kijani.</p>
+
+    <p>
+      Tunatoa miche bora yenye afya na suluhisho za kilimo
+      cha kisasa kwa wakulima, bustani, na maeneo ya kijani.
+    </p>
+
     <a class="btn" href="#products">Tazama Bidhaa</a>
   </div>
 
   <div class="info-grid">
+
     <div class="info-card">
       <h3>Malengo Yetu</h3>
-      <p>Kutoa miche ya uhakika, kuongeza uzalishaji wa matunda na mazao, na kukuza mazingira endelevu ya kijani.</p>
+      <p>
+        Kutoa miche ya uhakika, kuongeza uzalishaji wa matunda
+        na mazao, na kukuza mazingira endelevu ya kijani.
+      </p>
     </div>
+
     <div class="info-card">
       <h3>Majukumu Yetu</h3>
-      <p>Kuzalisha miche bora, kushauri wakulima juu ya upandaji na utunzaji, na kusaidia mashamba na bustani.</p>
+      <p>
+        Kuzalisha miche bora, kushauri wakulima juu ya upandaji
+        na utunzaji, na kusaidia mashamba na bustani.
+      </p>
     </div>
+
     <div class="info-card">
       <h3>Misingi Yetu</h3>
-      <p>Tumejikita katika mbinu bora za kilimo, uchaguzi wa mbegu zenye afya, uaminifu kwa wakulima, na matokeo ya muda mrefu.</p>
+      <p>
+        Tumejikita katika mbinu bora za kilimo, uchaguzi wa
+        mbegu zenye afya, uaminifu kwa wakulima, na matokeo
+        ya muda mrefu.
+      </p>
     </div>
+
     <div class="info-card">
       <h3>Mipango Mikubwa</h3>
-      <p>Kupanua vitalu mama, kuongeza uzalishaji wa miche, kuanzisha mifumo ya kisasa ya vitalu nyumba, na kuwawezesha wakulima wengi zaidi.</p>
+      <p>
+        Kupanua vitalu mama, kuongeza uzalishaji wa miche,
+        kuanzisha mifumo ya kisasa ya vitalu nyumba, na
+        kuwawezesha wakulima wengi zaidi.
+      </p>
     </div>
+
   </div>
 </div>
 
 <section id="products">
+
 <h2>Bidhaa Zetu</h2>
+
 <div class="grid">
 
   <div class="card searchable">
@@ -374,6 +433,42 @@ footer {
     <a class="btn" href="https://wa.me/255719284702?text=Habari%20GreenGrow%20Nursery%2C%20nahitaji%20kuagiza%20Apple%20aina%20ya%20Anna%20Mche%20Mkubwa%20(TSh%2010%2C000).">Agiza WhatsApp</a>
   </div>
 
+  <!-- BIDHAA MPYA: STEVIA -->
+
+  <div class="card searchable">
+    <h3>Mche wa Stevia</h3>
+    <p>
+      Miche bora ya Stevia, mmea unaotumika kama chanzo
+      cha utamu wa asili na unaofaa kwa kilimo cha kibiashara.
+    </p>
+    <div class="price">TSh 10,000</div>
+    <a class="btn" href="https://wa.me/255719284702?text=Habari%20GreenGrow%20Nursery%2C%20nahitaji%20kuagiza%20Mche%20wa%20Stevia%20(TSh%2010%2C000).">Agiza WhatsApp</a>
+  </div>
+
+  <!-- BIDHAA MPYA: HARADALI MUSTARD -->
+
+  <div class="card searchable">
+    <h3>Haradali (Mustard)</h3>
+    <p>
+      Miche ya haradali (Mustard) kwa wakulima wanaotaka
+      kuzalisha zao hili kwa matumizi mbalimbali.
+    </p>
+    <div class="price">Bei kwa mawasiliano</div>
+    <a class="btn" href="https://wa.me/255719284702?text=Habari%20GreenGrow%20Nursery%2C%20nahitaji%20kuulizia%20Miche%20ya%20Haradali%20Mustard.">Agiza WhatsApp</a>
+  </div>
+
+  <!-- BIDHAA MPYA: HARADALI TURMERIC -->
+
+  <div class="card searchable">
+    <h3>Haradali (Turmeric / Manjano)</h3>
+    <p>
+      Miche ya manjano (Turmeric) kwa ajili ya uzalishaji
+      wa kiungo na kilimo cha kibiashara.
+    </p>
+    <div class="price">TSh 5,000</div>
+    <a class="btn" href="https://wa.me/255719284702?text=Habari%20GreenGrow%20Nursery%2C%20nahitaji%20kuagiza%20Haradali%20Turmeric%20Manjano%20(TSh%205%2C000).">Agiza WhatsApp</a>
+  </div>
+
   <div class="card searchable">
     <h3>Matunda</h3>
     <p>Aina mbalimbali za matunda na miche inayotoa matunda kwa ajili ya mashamba na nyumbani.</p>
@@ -390,7 +485,9 @@ footer {
 </section>
 
 <section id="services">
+
 <h2>Huduma Zetu</h2>
+
 <div class="grid">
 
   <div class="card searchable">
@@ -422,11 +519,26 @@ footer {
 </section>
 
 <section id="contact">
+
 <h2>Mawasiliano</h2>
+
 <div class="contact-box">
-  <a class="contact-btn wa-btn" href="https://wa.me/255719284702" target="_blank">WhatsApp: 0719 284 702</a>
-  <a class="contact-btn sms-btn" href="sms:+255711862916">SMS: 0711 862 916</a>
-  <a class="contact-btn email-btn" href="mailto:dottonoel38@gmail.com">Barua Pepe: dottonoel38@gmail.com</a>
+
+  <a class="contact-btn wa-btn"
+  href="https://wa.me/255719284702" target="_blank">
+  WhatsApp: 0719 284 702
+  </a>
+
+  <a class="contact-btn sms-btn"
+  href="sms:+255711862916">
+  SMS: 0711 862 916
+  </a>
+
+  <a class="contact-btn email-btn"
+  href="mailto:dottonoel38@gmail.com">
+  Barua Pepe: dottonoel38@gmail.com
+  </a>
+
 </div>
 </section>
 
@@ -436,11 +548,14 @@ footer {
 </footer>
 
 <script>
+
 function toggleSearch() {
   var drawer = document.getElementById("searchDrawer");
   var menu = document.getElementById("navMenu");
+
   menu.classList.remove("open");
   drawer.classList.toggle("open");
+
   if (drawer.classList.contains("open")) {
     document.getElementById("searchInput").focus();
   }
@@ -449,6 +564,7 @@ function toggleSearch() {
 function toggleMenu() {
   var menu = document.getElementById("navMenu");
   var drawer = document.getElementById("searchDrawer");
+
   drawer.classList.remove("open");
   menu.classList.toggle("open");
 }
@@ -458,13 +574,19 @@ function closeMenu() {
 }
 
 function filterItems() {
-  var query = document.getElementById("searchInput").value.toLowerCase();
+  var query = document.getElementById("searchInput")
+  .value.toLowerCase();
+
   var items = document.getElementsByClassName("searchable");
+
   for (var i = 0; i < items.length; i++) {
     var text = items[i].textContent.toLowerCase();
-    items[i].style.display = text.indexOf(query) > -1 ? "" : "none";
+
+    items[i].style.display =
+    text.indexOf(query) > -1 ? "" : "none";
   }
 }
+
 </script>
 
 </body>
