@@ -1,28 +1,23 @@
-
 <!DOCTYPE html>
 <html lang="sw">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GreenGrow Nursery | Miche Bora na Kilimo Biashara</title>
-
+<title id="pageTitle">GreenGrow Nursery | Miche Bora na Kilimo Biashara</title>
 <style>
 * { box-sizing: border-box; scroll-behavior: smooth; }
-
 body {
   margin: 0;
   font-family: Arial, sans-serif;
   background: #f5f8f3;
   color: #263528;
 }
-
 header {
   background: #14532d;
   color: white;
   padding: 18px 16px;
   text-align: center;
 }
-
 header h1 { margin: 0; font-size: 26px; }
 header p { margin: 4px 0 0 0; font-size: 14px; }
 
@@ -37,20 +32,33 @@ header p { margin: 4px 0 0 0; font-size: 14px; }
   z-index: 1000;
   box-shadow: 0 2px 6px #00000012;
 }
-
 .brand-name {
   font-weight: bold;
   color: #14532d;
   font-size: 15px;
   text-decoration: none;
 }
-
 .top-controls {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
 }
-
+.lang-btn {
+  background: #dcfce7;
+  color: #14532d;
+  border: 1px solid #86efac;
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.lang-btn:hover {
+  background: #15803d;
+  color: #ffffff;
+  border-color: #15803d;
+}
 .icon-btn {
   background: none;
   border: none;
@@ -61,7 +69,6 @@ header p { margin: 4px 0 0 0; font-size: 14px; }
   justify-content: center;
   color: #111827;
 }
-
 .avatar-badge {
   width: 38px;
   height: 38px;
@@ -83,9 +90,9 @@ header p { margin: 4px 0 0 0; font-size: 14px; }
   padding: 10px 18px 14px 18px;
   border-bottom: 1px solid #e5e7eb;
 }
-
-.search-drawer.open { display: block; }
-
+.search-drawer.open {
+  display: block;
+}
 .search-drawer input {
   width: 100%;
   max-width: 600px;
@@ -104,14 +111,12 @@ header p { margin: 4px 0 0 0; font-size: 14px; }
   text-align: center;
   border-bottom: 1px solid #e5e7eb;
 }
-
 .nav-menu.open {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 14px;
 }
-
 .nav-menu a {
   color: #14532d;
   text-decoration: none;
@@ -120,31 +125,28 @@ header p { margin: 4px 0 0 0; font-size: 14px; }
   padding: 6px 10px;
   border-radius: 6px;
 }
-
-.nav-menu a:hover { background: #dcfce7; }
+.nav-menu a:hover {
+  background: #dcfce7;
+}
 
 .hero {
   padding: 40px 20px;
   background: #dcfce7;
 }
-
 .hero-header {
   text-align: center;
   max-width: 850px;
   margin: 0 auto 28px auto;
 }
-
 .hero-header h2 {
   font-size: 28px;
   color: #14532d;
   margin-bottom: 10px;
 }
-
 .hero-header p {
   line-height: 1.7;
   font-size: 16px;
 }
-
 .info-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -152,7 +154,6 @@ header p { margin: 4px 0 0 0; font-size: 14px; }
   max-width: 1100px;
   margin: 0 auto;
 }
-
 .info-card {
   background: #ffffff;
   padding: 20px;
@@ -160,17 +161,14 @@ header p { margin: 4px 0 0 0; font-size: 14px; }
   box-shadow: 0 2px 9px #00000012;
   text-align: left;
 }
-
 .info-card h3 {
   color: #166534;
   margin-top: 0;
 }
-
 .info-card p {
   line-height: 1.6;
   margin-bottom: 0;
 }
-
 .btn {
   display: inline-block;
   background: #15803d;
@@ -181,27 +179,24 @@ header p { margin: 4px 0 0 0; font-size: 14px; }
   margin-top: 10px;
   font-weight: bold;
 }
-
-.btn:hover { background: #14532d; }
-
+.btn:hover {
+  background: #14532d;
+}
 section {
   padding: 32px 18px;
   max-width: 1150px;
   margin: 0 auto;
 }
-
 h2 {
   text-align: center;
   color: #14532d;
   margin-bottom: 20px;
 }
-
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 18px;
 }
-
 .card {
   background: white;
   padding: 20px;
@@ -209,21 +204,19 @@ h2 {
   text-align: center;
   box-shadow: 0 2px 9px #00000012;
 }
-
 .card h3 {
   color: #166534;
   margin-top: 0;
 }
-
 .card .price {
   font-size: 19px;
   font-weight: bold;
   color: #14532d;
   margin: 10px 0 4px 0;
 }
-
-.card p { line-height: 1.6; }
-
+.card p {
+  line-height: 1.6;
+}
 .contact-box {
   background: white;
   padding: 28px 20px;
@@ -235,7 +228,6 @@ h2 {
   justify-content: center;
   gap: 14px;
 }
-
 .contact-btn {
   display: inline-block;
   color: white;
@@ -245,11 +237,15 @@ h2 {
   font-weight: bold;
   font-size: 15px;
 }
-
-.wa-btn { background: #25D366; }
-.sms-btn { background: #0284c7; }
-.email-btn { background: #14532d; }
-
+.wa-btn {
+  background: #25D366;
+}
+.sms-btn {
+  background: #0284c7;
+}
+.email-btn {
+  background: #14532d;
+}
 footer {
   background: #14532d;
   color: white;
@@ -259,303 +255,441 @@ footer {
 }
 </style>
 </head>
-
 <body>
 
 <header>
 <h1>GreenGrow Nursery</h1>
-<p>Tunakuza Leo, Tunakijanisha Kesho</p>
+<p id="tagline">Tunakuza Leo, Tunakijanisha Kesho</p>
 </header>
 
 <div class="top-bar">
   <a href="#home" class="brand-name">GreenGrow</a>
 
   <div class="top-controls">
+    <button type="button" class="lang-btn" id="langToggleBtn" onclick="toggleLanguage()" aria-label="Change language">
+      EN
+    </button>
 
-    <button type="button" class="icon-btn"
-    aria-label="Tafuta" onclick="toggleSearch()">
-      <svg width="22" height="22" viewBox="0 0 24 24"
-      fill="none" stroke="currentColor" stroke-width="2.2"
-      stroke-linecap="round" stroke-linejoin="round">
+    <button type="button" class="icon-btn" id="searchBtn" aria-label="Tafuta" onclick="toggleSearch()">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="11" cy="11" r="7"></circle>
         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
       </svg>
     </button>
 
-    <a href="#home" class="avatar-badge"
-    aria-label="Wasifu">D</a>
+    <a href="#home" class="avatar-badge" id="profileLink" aria-label="Wasifu">D</a>
 
-    <button type="button" class="icon-btn"
-    aria-label="Menyu" onclick="toggleMenu()">
-      <svg width="24" height="24" viewBox="0 0 24 24"
-      fill="none" stroke="currentColor" stroke-width="2.2"
-      stroke-linecap="round">
+    <button type="button" class="icon-btn" id="menuBtn" aria-label="Menyu" onclick="toggleMenu()">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
         <line x1="3" y1="6" x2="21" y2="6"></line>
         <line x1="3" y1="12" x2="21" y2="12"></line>
         <line x1="3" y1="18" x2="21" y2="18"></line>
       </svg>
     </button>
-
   </div>
 </div>
 
 <div class="search-drawer" id="searchDrawer">
-  <input type="text" id="searchInput"
-  placeholder="Tafuta bidhaa au huduma..."
-  onkeyup="filterItems()">
+  <input type="text" id="searchInput" placeholder="Tafuta bidhaa au huduma..." onkeyup="filterItems()">
 </div>
 
 <nav class="nav-menu" id="navMenu">
-  <a href="#home" onclick="closeMenu()">Mwanzo</a>
-  <a href="#products" onclick="closeMenu()">Bidhaa</a>
-  <a href="#services" onclick="closeMenu()">Huduma</a>
-  <a href="#contact" onclick="closeMenu()">Mawasiliano</a>
+  <a href="#home" id="navHome" onclick="closeMenu()">Mwanzo</a>
+  <a href="#products" id="navProducts" onclick="closeMenu()">Bidhaa</a>
+  <a href="#services" id="navServices" onclick="closeMenu()">Huduma</a>
+  <a href="#contact" id="navContact" onclick="closeMenu()">Mawasiliano</a>
 </nav>
 
 <div class="hero" id="home">
-
   <div class="hero-header">
-    <h2>Karibu GreenGrow Nursery</h2>
-
-    <p>
-      Tunatoa miche bora yenye afya na suluhisho za kilimo
-      cha kisasa kwa wakulima, bustani, na maeneo ya kijani.
-    </p>
-
-    <a class="btn" href="#products">Tazama Bidhaa</a>
+    <h2 id="heroTitle">Karibu GreenGrow Nursery</h2>
+    <p id="heroSubtitle">Tunatoa miche bora yenye afya na suluhisho za kilimo cha kisasa kwa wakulima, bustani, na maeneo ya kijani.</p>
+    <a class="btn" href="#products" id="heroCta">Tazama Bidhaa</a>
   </div>
 
   <div class="info-grid">
-
     <div class="info-card">
-      <h3>Malengo Yetu</h3>
-      <p>
-        Kutoa miche ya uhakika, kuongeza uzalishaji wa matunda
-        na mazao, na kukuza mazingira endelevu ya kijani.
-      </p>
+      <h3 id="aimsTitle">Malengo Yetu</h3>
+      <p id="aimsText">Kutoa miche ya uhakika, kuongeza uzalishaji wa matunda na mazao, na kukuza mazingira endelevu ya kijani.</p>
     </div>
-
     <div class="info-card">
-      <h3>Majukumu Yetu</h3>
-      <p>
-        Kuzalisha miche bora, kushauri wakulima juu ya upandaji
-        na utunzaji, na kusaidia mashamba na bustani.
-      </p>
+      <h3 id="funcTitle">Majukumu Yetu</h3>
+      <p id="funcText">Kuzalisha miche bora, kushauri wakulima juu ya upandaji na utunzaji, na kusaidia mashamba na bustani.</p>
     </div>
-
     <div class="info-card">
-      <h3>Misingi Yetu</h3>
-      <p>
-        Tumejikita katika mbinu bora za kilimo, uchaguzi wa
-        mbegu zenye afya, uaminifu kwa wakulima, na matokeo
-        ya muda mrefu.
-      </p>
+      <h3 id="foundTitle">Misingi Yetu</h3>
+      <p id="foundText">Tumejikita katika mbinu bora za kilimo, uchaguzi wa mbegu zenye afya, uaminifu kwa wakulima, na matokeo ya muda mrefu.</p>
     </div>
-
     <div class="info-card">
-      <h3>Mipango Mikubwa</h3>
-      <p>
-        Kupanua vitalu mama, kuongeza uzalishaji wa miche,
-        kuanzisha mifumo ya kisasa ya vitalu nyumba, na
-        kuwawezesha wakulima wengi zaidi.
-      </p>
+      <h3 id="plansTitle">Mipango Mikubwa</h3>
+      <p id="plansText">Kupanua vitalu mama, kuongeza uzalishaji wa miche, kuanzisha mifumo ya kisasa ya vitalu nyumba, na kuwawezesha wakulima wengi zaidi.</p>
     </div>
-
   </div>
 </div>
 
 <section id="products">
-
-<h2>Bidhaa Zetu</h2>
-
+<h2 id="productsHeading">Bidhaa Zetu</h2>
 <div class="grid">
 
   <div class="card searchable">
-    <h3>Mche wa Embe</h3>
-    <p>Miche bora ya embe iliyochaguliwa kwa ukuaji mzuri na uzalishaji wa matunda mengi.</p>
+    <h3 id="pMangoTitle">Mche wa Embe</h3>
+    <p id="pMangoDesc">Miche bora ya embe iliyochaguliwa kwa ukuaji mzuri na uzalishaji wa matunda mengi.</p>
     <div class="price">TSh 2,500</div>
-    <a class="btn" href="https://wa.me/255719284702?text=Habari%20GreenGrow%20Nursery%2C%20nahitaji%20kuagiza%20Mche%20wa%20Embe%20(TSh%202%2C500).">Agiza WhatsApp</a>
+    <a class="btn order-btn" id="pMangoBtn" href="#">Agiza WhatsApp</a>
   </div>
 
   <div class="card searchable">
-    <h3>Mche wa Parachichi</h3>
-    <p>Miche yenye afya ya parachichi iliyochaguliwa kwa uanzishaji imara wa shamba.</p>
+    <h3 id="pAvocadoTitle">Mche wa Parachichi</h3>
+    <p id="pAvocadoDesc">Miche yenye afya ya parachichi iliyochaguliwa kwa uanzishaji imara wa shamba.</p>
     <div class="price">TSh 2,500</div>
-    <a class="btn" href="https://wa.me/255719284702?text=Habari%20GreenGrow%20Nursery%2C%20nahitaji%20kuagiza%20Mche%20wa%20Parachichi%20(TSh%202%2C500).">Agiza WhatsApp</a>
+    <a class="btn order-btn" id="pAvocadoBtn" href="#">Agiza WhatsApp</a>
   </div>
 
   <div class="card searchable">
-    <h3>Mche wa Pera</h3>
-    <p>Miche yenye afya ya mapera inayofaa kwa mashamba ya kibiashara na bustani za nyumbani.</p>
+    <h3 id="pGuavaTitle">Mche wa Pera</h3>
+    <p id="pGuavaDesc">Miche yenye afya ya mapera inayofaa kwa mashamba ya kibiashara na bustani za nyumbani.</p>
     <div class="price">TSh 2,500</div>
-    <a class="btn" href="https://wa.me/255719284702?text=Habari%20GreenGrow%20Nursery%2C%20nahitaji%20kuagiza%20Mche%20wa%20Pera%20(TSh%202%2C500).">Agiza WhatsApp</a>
+    <a class="btn order-btn" id="pGuavaBtn" href="#">Agiza WhatsApp</a>
   </div>
 
   <div class="card searchable">
-    <h3>Mche wa Apple (Mche Mdogo)</h3>
-    <p>Mche mdogo wa apple wenye afya njema, bora kwa upandaji wa awali shambani au bustanini.</p>
+    <h3 id="pAppleSmallTitle">Mche wa Apple (Mche Mdogo)</h3>
+    <p id="pAppleSmallDesc">Mche mdogo wa apple wenye afya njema, bora kwa upandaji wa awali shambani au bustanini.</p>
     <div class="price">TSh 2,500</div>
-    <a class="btn" href="https://wa.me/255719284702?text=Habari%20GreenGrow%20Nursery%2C%20nahitaji%20kuagiza%20Mche%20wa%20Apple%20Mdogo%20(TSh%202%2C500).">Agiza WhatsApp</a>
+    <a class="btn order-btn" id="pAppleSmallBtn" href="#">Agiza WhatsApp</a>
   </div>
 
   <div class="card searchable">
-    <h3>Mche wa Chungwa</h3>
-    <p>Miche ya machungwa iliyotunzwa vizuri kwa kilimo cha uhakika cha matunda jamii ya michungwa.</p>
+    <h3 id="pOrangeTitle">Mche wa Chungwa</h3>
+    <p id="pOrangeDesc">Miche ya machungwa iliyotunzwa vizuri kwa kilimo cha uhakika cha matunda jamii ya michungwa.</p>
     <div class="price">TSh 3,000</div>
-    <a class="btn" href="https://wa.me/255719284702?text=Habari%20GreenGrow%20Nursery%2C%20nahitaji%20kuagiza%20Mche%20wa%20Chungwa%20(TSh%203%2C000).">Agiza WhatsApp</a>
+    <a class="btn order-btn" id="pOrangeBtn" href="#">Agiza WhatsApp</a>
   </div>
 
   <div class="card searchable">
-    <h3>Mche wa Mgomba</h3>
-    <p>Miche na machipukizi ya migomba yenye nguvu na isiyo na magonjwa kwa mavuno mengi.</p>
+    <h3 id="pBananaTitle">Mche wa Mgomba</h3>
+    <p id="pBananaDesc">Miche na machipukizi ya migomba yenye nguvu na isiyo na magonjwa kwa mavuno mengi.</p>
     <div class="price">TSh 5,000</div>
-    <a class="btn" href="https://wa.me/255719284702?text=Habari%20GreenGrow%20Nursery%2C%20nahitaji%20kuagiza%20Mche%20wa%20Mgomba%20(TSh%205%2C000).">Agiza WhatsApp</a>
+    <a class="btn order-btn" id="pBananaBtn" href="#">Agiza WhatsApp</a>
   </div>
 
   <div class="card searchable">
-    <h3>Mche wa Loquat</h3>
-    <p>Miche bora ya loquat kwa wakulima wanaopenda kuongeza aina mbalimbali za matunda shambani.</p>
+    <h3 id="pLoquatTitle">Mche wa Loquat</h3>
+    <p id="pLoquatDesc">Miche bora ya loquat kwa wakulima wanaopenda kuongeza aina mbalimbali za matunda shambani.</p>
     <div class="price">TSh 10,000</div>
-    <a class="btn" href="https://wa.me/255719284702?text=Habari%20GreenGrow%20Nursery%2C%20nahitaji%20kuagiza%20Mche%20wa%20Loquat%20(TSh%2010%2C000).">Agiza WhatsApp</a>
+    <a class="btn order-btn" id="pLoquatBtn" href="#">Agiza WhatsApp</a>
   </div>
 
   <div class="card searchable">
-    <h3>Dragon Fruit</h3>
-    <p>Vipandikizi vya dragon fruit vyenye mizizi imara tayari kwa kukua haraka na kuzaa matunda.</p>
+    <h3 id="pDragonTitle">Dragon Fruit</h3>
+    <p id="pDragonDesc">Vipandikizi vya dragon fruit vyenye mizizi imara tayari kwa kukua haraka na kuzaa matunda.</p>
     <div class="price">TSh 10,000</div>
-    <a class="btn" href="https://wa.me/255719284702?text=Habari%20GreenGrow%20Nursery%2C%20nahitaji%20kuagiza%20Dragon%20Fruit%20(TSh%2010%2C000).">Agiza WhatsApp</a>
+    <a class="btn order-btn" id="pDragonBtn" href="#">Agiza WhatsApp</a>
   </div>
 
   <div class="card searchable">
-    <h3>Apple Aina ya Anna (Mche Mkubwa)</h3>
-    <p>Mche mkubwa wa apple aina ya Anna wenye nguvu kwa ukuaji wa haraka na uzalishaji mzuri.</p>
+    <h3 id="pAnnaAppleTitle">Apple Aina ya Anna (Mche Mkubwa)</h3>
+    <p id="pAnnaAppleDesc">Mche mkubwa wa apple aina ya Anna wenye nguvu kwa ukuaji wa haraka na uzalishaji mzuri.</p>
     <div class="price">TSh 10,000</div>
-    <a class="btn" href="https://wa.me/255719284702?text=Habari%20GreenGrow%20Nursery%2C%20nahitaji%20kuagiza%20Apple%20aina%20ya%20Anna%20Mche%20Mkubwa%20(TSh%2010%2C000).">Agiza WhatsApp</a>
-  </div>
-
-  <!-- BIDHAA MPYA: STEVIA -->
-
-  <div class="card searchable">
-    <h3>Mche wa Stevia</h3>
-    <p>
-      Miche bora ya Stevia, mmea unaotumika kama chanzo
-      cha utamu wa asili na unaofaa kwa kilimo cha kibiashara.
-    </p>
-    <div class="price">TSh 10,000</div>
-    <a class="btn" href="https://wa.me/255719284702?text=Habari%20GreenGrow%20Nursery%2C%20nahitaji%20kuagiza%20Mche%20wa%20Stevia%20(TSh%2010%2C000).">Agiza WhatsApp</a>
-  </div>
-
-  <!-- BIDHAA MPYA: HARADALI MUSTARD -->
-
-  <div class="card searchable">
-    <h3>Haradali (Mustard)</h3>
-    <p>
-      Miche ya haradali (Mustard) kwa wakulima wanaotaka
-      kuzalisha zao hili kwa matumizi mbalimbali.
-    </p>
-    <div class="price">Bei kwa mawasiliano</div>
-    <a class="btn" href="https://wa.me/255719284702?text=Habari%20GreenGrow%20Nursery%2C%20nahitaji%20kuulizia%20Miche%20ya%20Haradali%20Mustard.">Agiza WhatsApp</a>
-  </div>
-
-  <!-- BIDHAA MPYA: HARADALI TURMERIC -->
-
-  <div class="card searchable">
-    <h3>Haradali (Turmeric / Manjano)</h3>
-    <p>
-      Miche ya manjano (Turmeric) kwa ajili ya uzalishaji
-      wa kiungo na kilimo cha kibiashara.
-    </p>
-    <div class="price">TSh 5,000</div>
-    <a class="btn" href="https://wa.me/255719284702?text=Habari%20GreenGrow%20Nursery%2C%20nahitaji%20kuagiza%20Haradali%20Turmeric%20Manjano%20(TSh%205%2C000).">Agiza WhatsApp</a>
+    <a class="btn order-btn" id="pAnnaAppleBtn" href="#">Agiza WhatsApp</a>
   </div>
 
   <div class="card searchable">
-    <h3>Matunda</h3>
-    <p>Aina mbalimbali za matunda na miche inayotoa matunda kwa ajili ya mashamba na nyumbani.</p>
-    <a class="btn" href="https://wa.me/255719284702?text=Habari%20GreenGrow%20Nursery%2C%20nahitaji%20kuagiza%20Matunda.">Agiza WhatsApp</a>
+    <h3 id="pFruitsTitle">Matunda</h3>
+    <p id="pFruitsDesc">Aina mbalimbali za matunda na miche inayotoa matunda kwa ajili ya mashamba na nyumbani.</p>
+    <a class="btn order-btn" id="pFruitsBtn" href="#">Agiza WhatsApp</a>
   </div>
 
   <div class="card searchable">
-    <h3>Miche Mingine</h3>
-    <p>Miche ya ziada ya matunda, miti ya kivuli, na mazao mbalimbali inapatikana kwa oda.</p>
-    <a class="btn" href="https://wa.me/255719284702?text=Habari%20GreenGrow%20Nursery%2C%20nahitaji%20kuulizia%20kuhusu%20Miche%20Mingine.">Agiza WhatsApp</a>
+    <h3 id="pOtherTitle">Miche Mingine</h3>
+    <p id="pOtherDesc">Miche ya ziada ya matunda, miti ya kivuli, na mazao mbalimbali inapatikana kwa oda.</p>
+    <a class="btn order-btn" id="pOtherBtn" href="#">Agiza WhatsApp</a>
   </div>
 
 </div>
 </section>
 
 <section id="services">
-
-<h2>Huduma Zetu</h2>
-
+<h2 id="servicesHeading">Huduma Zetu</h2>
 <div class="grid">
 
   <div class="card searchable">
-    <h3>Ushauri na Ugani wa Kilimo</h3>
-    <p>Mwongozo wa kitaalamu na ushauri wa shambani kwa wakulima na wazalishaji.</p>
+    <h3 id="sExtTitle">Ushauri na Ugani wa Kilimo</h3>
+    <p id="sExtDesc">Mwongozo wa kitaalamu na ushauri wa shambani kwa wakulima na wazalishaji.</p>
   </div>
 
   <div class="card searchable">
-    <h3>Ubunifu wa Mandhari (Landscaping)</h3>
-    <p>Mpangilio na ubunifu wa bustani na maeneo ya kijani kwa makazi, ofisi, na taasisi.</p>
+    <h3 id="sLandTitle">Ubunifu wa Mandhari (Landscaping)</h3>
+    <p id="sLandDesc">Mpangilio na ubunifu wa bustani na maeneo ya kijani kwa makazi, ofisi, na taasisi.</p>
   </div>
 
   <div class="card searchable">
-    <h3>Huduma ya Miche</h3>
-    <p>Usambazaji na utunzaji wa miche yenye afya kulingana na mahitaji yako ya upandaji.</p>
+    <h3 id="sSeedTitle">Huduma ya Miche</h3>
+    <p id="sSeedDesc">Usambazaji na utunzaji wa miche yenye afya kulingana na mahitaji yako ya upandaji.</p>
   </div>
 
   <div class="card searchable">
-    <h3>Ujenzi wa Vitalu Nyumba (Greenhouse)</h3>
-    <p>Ufungaji na mwongozo wa mifumo ya kilimo cha ndani ya kitalu nyumba na vitalu vya miche.</p>
+    <h3 id="sGreenTitle">Ujenzi wa Vitalu Nyumba (Greenhouse)</h3>
+    <p id="sGreenDesc">Ufungaji na mwongozo wa mifumo ya kilimo cha ndani ya kitalu nyumba na vitalu vya miche.</p>
   </div>
 
   <div class="card searchable">
-    <h3>Uwekaji wa Mbolea</h3>
-    <p>Ulishaji sahihi wa virutubisho na matumizi ya mbolea kwa ukuaji imara wa mazao.</p>
+    <h3 id="sFertTitle">Uwekaji wa Mbolea</h3>
+    <p id="sFertDesc">Ulishaji sahihi wa virutubisho na matumizi ya mbolea kwa ukuaji imara wa mazao.</p>
   </div>
 
 </div>
 </section>
 
 <section id="contact">
-
-<h2>Mawasiliano</h2>
-
+<h2 id="contactHeading">Mawasiliano</h2>
 <div class="contact-box">
-
-  <a class="contact-btn wa-btn"
-  href="https://wa.me/255719284702" target="_blank">
-  WhatsApp: 0719 284 702
-  </a>
-
-  <a class="contact-btn sms-btn"
-  href="sms:+255711862916">
-  SMS: 0711 862 916
-  </a>
-
-  <a class="contact-btn email-btn"
-  href="mailto:dottonoel38@gmail.com">
-  Barua Pepe: dottonoel38@gmail.com
-  </a>
-
+  <a class="contact-btn wa-btn" href="https://wa.me/255719284702" target="_blank">WhatsApp: 0719 284 702</a>
+  <a class="contact-btn sms-btn" id="smsBtn" href="sms:+255711862916">SMS: 0711 862 916</a>
+  <a class="contact-btn email-btn" id="emailBtn" href="mailto:dottonoel38@gmail.com">Barua Pepe: dottonoel38@gmail.com</a>
 </div>
 </section>
 
 <footer>
 <p>© 2026 GreenGrow Nursery</p>
-<p>Tunakuza Leo, Tunakijanisha Kesho</p>
+<p id="footerTagline">Tunakuza Leo, Tunakijanisha Kesho</p>
 </footer>
 
 <script>
+const translations = {
+  sw: {
+    langCode: "sw",
+    toggleLabel: "EN",
+    pageTitle: "GreenGrow Nursery | Miche Bora na Kilimo Biashara",
+    tagline: "Tunakuza Leo, Tunakijanisha Kesho",
+    searchAria: "Tafuta",
+    profileAria: "Wasifu",
+    menuAria: "Menyu",
+    searchPlaceholder: "Tafuta bidhaa au huduma...",
+    navHome: "Mwanzo",
+    navProducts: "Bidhaa",
+    navServices: "Huduma",
+    navContact: "Mawasiliano",
+    heroTitle: "Karibu GreenGrow Nursery",
+    heroSubtitle: "Tunatoa miche bora yenye afya na suluhisho za kilimo cha kisasa kwa wakulima, bustani, na maeneo ya kijani.",
+    heroCta: "Tazama Bidhaa",
+    aimsTitle: "Malengo Yetu",
+    aimsText: "Kutoa miche ya uhakika, kuongeza uzalishaji wa matunda na mazao, na kukuza mazingira endelevu ya kijani.",
+    funcTitle: "Majukumu Yetu",
+    funcText: "Kuzalisha miche bora, kushauri wakulima juu ya upandaji na utunzaji, na kusaidia mashamba na bustani.",
+    foundTitle: "Misingi Yetu",
+    foundText: "Tumejikita katika mbinu bora za kilimo, uchaguzi wa mbegu zenye afya, uaminifu kwa wakulima, na matokeo ya muda mrefu.",
+    plansTitle: "Mipango Mikubwa",
+    plansText: "Kupanua vitalu mama, kuongeza uzalishaji wa miche, kuanzisha mifumo ya kisasa ya vitalu nyumba, na kuwawezesha wakulima wengi zaidi.",
+    productsHeading: "Bidhaa Zetu",
+    orderBtn: "Agiza WhatsApp",
+    pMangoTitle: "Mche wa Embe",
+    pMangoDesc: "Miche bora ya embe iliyochaguliwa kwa ukuaji mzuri na uzalishaji wa matunda mengi.",
+    pMangoMsg: "Habari GreenGrow Nursery, nahitaji kuagiza Mche wa Embe (TSh 2,500).",
+    pAvocadoTitle: "Mche wa Parachichi",
+    pAvocadoDesc: "Miche yenye afya ya parachichi iliyochaguliwa kwa uanzishaji imara wa shamba.",
+    pAvocadoMsg: "Habari GreenGrow Nursery, nahitaji kuagiza Mche wa Parachichi (TSh 2,500).",
+    pGuavaTitle: "Mche wa Pera",
+    pGuavaDesc: "Miche yenye afya ya mapera inayofaa kwa mashamba ya kibiashara na bustani za nyumbani.",
+    pGuavaMsg: "Habari GreenGrow Nursery, nahitaji kuagiza Mche wa Pera (TSh 2,500).",
+    pAppleSmallTitle: "Mche wa Apple (Mche Mdogo)",
+    pAppleSmallDesc: "Mche mdogo wa apple wenye afya njema, bora kwa upandaji wa awali shambani au bustanini.",
+    pAppleSmallMsg: "Habari GreenGrow Nursery, nahitaji kuagiza Mche wa Apple Mdogo (TSh 2,500).",
+    pOrangeTitle: "Mche wa Chungwa",
+    pOrangeDesc: "Miche ya machungwa iliyotunzwa vizuri kwa kilimo cha uhakika cha matunda jamii ya michungwa.",
+    pOrangeMsg: "Habari GreenGrow Nursery, nahitaji kuagiza Mche wa Chungwa (TSh 3,000).",
+    pBananaTitle: "Mche wa Mgomba",
+    pBananaDesc: "Miche na machipukizi ya migomba yenye nguvu na isiyo na magonjwa kwa mavuno mengi.",
+    pBananaMsg: "Habari GreenGrow Nursery, nahitaji kuagiza Mche wa Mgomba (TSh 5,000).",
+    pLoquatTitle: "Mche wa Loquat",
+    pLoquatDesc: "Miche bora ya loquat kwa wakulima wanaopenda kuongeza aina mbalimbali za matunda shambani.",
+    pLoquatMsg: "Habari GreenGrow Nursery, nahitaji kuagiza Mche wa Loquat (TSh 10,000).",
+    pDragonTitle: "Dragon Fruit",
+    pDragonDesc: "Vipandikizi vya dragon fruit vyenye mizizi imara tayari kwa kukua haraka na kuzaa matunda.",
+    pDragonMsg: "Habari GreenGrow Nursery, nahitaji kuagiza Dragon Fruit (TSh 10,000).",
+    pAnnaAppleTitle: "Apple Aina ya Anna (Mche Mkubwa)",
+    pAnnaAppleDesc: "Mche mkubwa wa apple aina ya Anna wenye nguvu kwa ukuaji wa haraka na uzalishaji mzuri.",
+    pAnnaAppleMsg: "Habari GreenGrow Nursery, nahitaji kuagiza Apple aina ya Anna Mche Mkubwa (TSh 10,000).",
+    pFruitsTitle: "Matunda",
+    pFruitsDesc: "Aina mbalimbali za matunda na miche inayotoa matunda kwa ajili ya mashamba na nyumbani.",
+    pFruitsMsg: "Habari GreenGrow Nursery, nahitaji kuagiza Matunda.",
+    pOtherTitle: "Miche Mingine",
+    pOtherDesc: "Miche ya ziada ya matunda, miti ya kivuli, na mazao mbalimbali inapatikana kwa oda.",
+    pOtherMsg: "Habari GreenGrow Nursery, nahitaji kuulizia kuhusu Miche Mingine.",
+    servicesHeading: "Huduma Zetu",
+    sExtTitle: "Ushauri na Ugani wa Kilimo",
+    sExtDesc: "Mwongozo wa kitaalamu na ushauri wa shambani kwa wakulima na wazalishaji.",
+    sLandTitle: "Ubunifu wa Mandhari (Landscaping)",
+    sLandDesc: "Mpangilio na ubunifu wa bustani na maeneo ya kijani kwa makazi, ofisi, na taasisi.",
+    sSeedTitle: "Huduma ya Miche",
+    sSeedDesc: "Usambazaji na utunzaji wa miche yenye afya kulingana na mahitaji yako ya upandaji.",
+    sGreenTitle: "Ujenzi wa Vitalu Nyumba (Greenhouse)",
+    sGreenDesc: "Ufungaji na mwongozo wa mifumo ya kilimo cha ndani ya kitalu nyumba na vitalu vya miche.",
+    sFertTitle: "Uwekaji wa Mbolea",
+    sFertDesc: "Ulishaji sahihi wa virutubisho na matumizi ya mbolea kwa ukuaji imara wa mazao.",
+    contactHeading: "Mawasiliano",
+    emailLabel: "Barua Pepe: dottonoel38@gmail.com",
+    footerTagline: "Tunakuza Leo, Tunakijanisha Kesho"
+  },
+  en: {
+    langCode: "en",
+    toggleLabel: "SW",
+    pageTitle: "GreenGrow Nursery | Quality Seedlings & Agribusiness",
+    tagline: "Growing Today, Greening Tomorrow",
+    searchAria: "Search",
+    profileAria: "Profile",
+    menuAria: "Menu",
+    searchPlaceholder: "Search products or services...",
+    navHome: "Home",
+    navProducts: "Products",
+    navServices: "Services",
+    navContact: "Contact",
+    heroTitle: "Welcome to GreenGrow Nursery",
+    heroSubtitle: "Supplying healthy, quality seedlings and practical horticultural solutions for farmers, gardens, and green spaces.",
+    heroCta: "Explore Products",
+    aimsTitle: "Aims",
+    aimsText: "To supply reliable planting materials, raise fruit and crop productivity, and promote sustainable greenery.",
+    funcTitle: "Functions",
+    funcText: "Propagating quality seedlings, advising growers on planting and care, and supporting farms and landscapes.",
+    foundTitle: "Foundations",
+    foundText: "Rooted in sound horticultural practices, healthy stock selection, grower trust, and long-term impact.",
+    plansTitle: "Huge Plans",
+    plansText: "Expanding mother blocks, scaling nursery output, introducing modern greenhouse systems, and empowering more growers.",
+    productsHeading: "Products",
+    orderBtn: "Order on WhatsApp",
+    pMangoTitle: "Mango",
+    pMangoDesc: "Quality mango seedlings selected for healthy growth and fruit production.",
+    pMangoMsg: "Hello GreenGrow Nursery, I want to order Mango (TSh 2,500).",
+    pAvocadoTitle: "Avocado",
+    pAvocadoDesc: "Healthy avocado seedlings selected for strong orchard establishment.",
+    pAvocadoMsg: "Hello GreenGrow Nursery, I want to order Avocado (TSh 2,500).",
+    pGuavaTitle: "Guava",
+    pGuavaDesc: "Healthy guava seedlings suitable for commercial plots and home gardens.",
+    pGuavaMsg: "Hello GreenGrow Nursery, I want to order Guava (TSh 2,500).",
+    pAppleSmallTitle: "Apple (Small Seedling)",
+    pAppleSmallDesc: "Healthy small apple seedling ideal for early orchard or garden planting.",
+    pAppleSmallMsg: "Hello GreenGrow Nursery, I want to order Apple Small Seedling (TSh 2,500).",
+    pOrangeTitle: "Orange",
+    pOrangeDesc: "Well-cared orange seedlings grown for reliable citrus farming.",
+    pOrangeMsg: "Hello GreenGrow Nursery, I want to order Orange (TSh 3,000).",
+    pBananaTitle: "Banana Plant",
+    pBananaDesc: "Vigorous, disease-free banana suckers and seedlings for high-yield plantations.",
+    pBananaMsg: "Hello GreenGrow Nursery, I want to order Banana Plant (TSh 5,000).",
+    pLoquatTitle: "Loquat",
+    pLoquatDesc: "Quality loquat seedlings for fruit growers looking to diversify orchards.",
+    pLoquatMsg: "Hello GreenGrow Nursery, I want to order Loquat (TSh 10,000).",
+    pDragonTitle: "Dragon Fruit",
+    pDragonDesc: "Healthy rooted dragon fruit cuttings ready for fast climbing and fruiting.",
+    pDragonMsg: "Hello GreenGrow Nursery, I want to order Dragon Fruit (TSh 10,000).",
+    pAnnaAppleTitle: "Anna Apple (Large Seedling)",
+    pAnnaAppleDesc: "Vigorous large Anna apple seedling for strong growth and fruiting.",
+    pAnnaAppleMsg: "Hello GreenGrow Nursery, I want to order Anna Apple Large Seedling (TSh 10,000).",
+    pFruitsTitle: "Fruits",
+    pFruitsDesc: "Selected fruit varieties and fruit-bearing planting stock for farms and homes.",
+    pFruitsMsg: "Hello GreenGrow Nursery, I want to order Fruits.",
+    pOtherTitle: "Other Seedlings",
+    pOtherDesc: "Additional fruit, shade, and crop seedlings available on request.",
+    pOtherMsg: "Hello GreenGrow Nursery, I want to inquire about Other Seedlings.",
+    servicesHeading: "Services",
+    sExtTitle: "Agricultural Extension and Advice",
+    sExtDesc: "Practical agronomic guidance and field advisory for farmers and growers.",
+    sLandTitle: "Landscape Design",
+    sLandDesc: "Layout and green space design for compounds, gardens, and institutions.",
+    sSeedTitle: "Seedling Service",
+    sSeedDesc: "Supply and care of healthy seedlings tailored to your planting needs.",
+    sGreenTitle: "Greenhouse Installation",
+    sGreenDesc: "Setup and guidance for controlled-environment structures and nurseries.",
+    sFertTitle: "Fertilizer Application",
+    sFertDesc: "Proper nutrient feeding and fertilizer application for strong crop growth.",
+    contactHeading: "Contact",
+    emailLabel: "Email: dottonoel38@gmail.com",
+    footerTagline: "Growing Today, Greening Tomorrow"
+  }
+};
+
+let currentLang = "sw";
+const waPhone = "255719284702";
+
+function applyLanguage(lang) {
+  currentLang = lang;
+  const t = translations[lang];
+  document.documentElement.lang = t.langCode;
+  document.getElementById("pageTitle").textContent = t.pageTitle;
+  document.getElementById("langToggleBtn").textContent = t.toggleLabel;
+  document.getElementById("tagline").textContent = t.tagline;
+  document.getElementById("searchBtn").setAttribute("aria-label", t.searchAria);
+  document.getElementById("profileLink").setAttribute("aria-label", t.profileAria);
+  document.getElementById("menuBtn").setAttribute("aria-label", t.menuAria);
+  document.getElementById("searchInput").placeholder = t.searchPlaceholder;
+
+  document.getElementById("navHome").textContent = t.navHome;
+  document.getElementById("navProducts").textContent = t.navProducts;
+  document.getElementById("navServices").textContent = t.navServices;
+  document.getElementById("navContact").textContent = t.navContact;
+
+  document.getElementById("heroTitle").textContent = t.heroTitle;
+  document.getElementById("heroSubtitle").textContent = t.heroSubtitle;
+  document.getElementById("heroCta").textContent = t.heroCta;
+
+  document.getElementById("aimsTitle").textContent = t.aimsTitle;
+  document.getElementById("aimsText").textContent = t.aimsText;
+  document.getElementById("funcTitle").textContent = t.funcTitle;
+  document.getElementById("funcText").textContent = t.funcText;
+  document.getElementById("foundTitle").textContent = t.foundTitle;
+  document.getElementById("foundText").textContent = t.foundText;
+  document.getElementById("plansTitle").textContent = t.plansTitle;
+  document.getElementById("plansText").textContent = t.plansText;
+
+  document.getElementById("productsHeading").textContent = t.productsHeading;
+
+  const products = [
+    ["pMango", t.pMangoTitle, t.pMangoDesc, t.pMangoMsg],
+    ["pAvocado", t.pAvocadoTitle, t.pAvocadoDesc, t.pAvocadoMsg],
+    ["pGuava", t.pGuavaTitle, t.pGuavaDesc, t.pGuavaMsg],
+    ["pAppleSmall", t.pAppleSmallTitle, t.pAppleSmallDesc, t.pAppleSmallMsg],
+    ["pOrange", t.pOrangeTitle, t.pOrangeDesc, t.pOrangeMsg],
+    ["pBanana", t.pBananaTitle, t.pBananaDesc, t.pBananaMsg],
+    ["pLoquat", t.pLoquatTitle, t.pLoquatDesc, t.pLoquatMsg],
+    ["pDragon", t.pDragonTitle, t.pDragonDesc, t.pDragonMsg],
+    ["pAnnaApple", t.pAnnaAppleTitle, t.pAnnaAppleDesc, t.pAnnaAppleMsg],
+    ["pFruits", t.pFruitsTitle, t.pFruitsDesc, t.pFruitsMsg],
+    ["pOther", t.pOtherTitle, t.pOtherDesc, t.pOtherMsg]
+  ];
+
+  products.forEach(([key, title, desc, msg]) => {
+    document.getElementById(key + "Title").textContent = title;
+    document.getElementById(key + "Desc").textContent = desc;
+    const btn = document.getElementById(key + "Btn");
+    btn.textContent = t.orderBtn;
+    btn.href = `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`;
+  });
+
+  document.getElementById("servicesHeading").textContent = t.servicesHeading;
+  document.getElementById("sExtTitle").textContent = t.sExtTitle;
+  document.getElementById("sExtDesc").textContent = t.sExtDesc;
+  document.getElementById("sLandTitle").textContent = t.sLandTitle;
+  document.getElementById("sLandDesc").textContent = t.sLandDesc;
+  document.getElementById("sSeedTitle").textContent = t.sSeedTitle;
+  document.getElementById("sSeedDesc").textContent = t.sSeedDesc;
+  document.getElementById("sGreenTitle").textContent = t.sGreenTitle;
+  document.getElementById("sGreenDesc").textContent = t.sGreenDesc;
+  document.getElementById("sFertTitle").textContent = t.sFertTitle;
+  document.getElementById("sFertDesc").textContent = t.sFertDesc;
+
+  document.getElementById("contactHeading").textContent = t.contactHeading;
+  document.getElementById("emailBtn").textContent = t.emailLabel;
+  document.getElementById("footerTagline").textContent = t.footerTagline;
+}
+
+function toggleLanguage() {
+  applyLanguage(currentLang === "sw" ? "en" : "sw");
+}
 
 function toggleSearch() {
   var drawer = document.getElementById("searchDrawer");
   var menu = document.getElementById("navMenu");
-
   menu.classList.remove("open");
   drawer.classList.toggle("open");
-
   if (drawer.classList.contains("open")) {
     document.getElementById("searchInput").focus();
   }
@@ -564,7 +698,6 @@ function toggleSearch() {
 function toggleMenu() {
   var menu = document.getElementById("navMenu");
   var drawer = document.getElementById("searchDrawer");
-
   drawer.classList.remove("open");
   menu.classList.toggle("open");
 }
@@ -574,19 +707,15 @@ function closeMenu() {
 }
 
 function filterItems() {
-  var query = document.getElementById("searchInput")
-  .value.toLowerCase();
-
+  var query = document.getElementById("searchInput").value.toLowerCase();
   var items = document.getElementsByClassName("searchable");
-
   for (var i = 0; i < items.length; i++) {
     var text = items[i].textContent.toLowerCase();
-
-    items[i].style.display =
-    text.indexOf(query) > -1 ? "" : "none";
+    items[i].style.display = text.indexOf(query) > -1 ? "" : "none";
   }
 }
 
+applyLanguage("sw");
 </script>
 
 </body>
