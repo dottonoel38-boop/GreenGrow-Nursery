@@ -114,7 +114,7 @@ header p { margin: 5px 0 0 0; font-size: 14px; }
   font-size: 15px;
 }
 
-/* Vertical Full-Width Dropdown Menu (kama mfano) */
+/* Vertical Full-Width Dropdown Menu */
 .nav-menu {
   display: none;
   flex-direction: column;
@@ -227,15 +227,21 @@ header p { margin: 5px 0 0 0; font-size: 14px; }
   display: inline-block;
   background: #15803d;
   color: white;
-  padding: 10px 18px;
+  padding: 10px 16px;
   border-radius: 7px;
   text-decoration: none;
   margin-top: 10px;
   font-weight: bold;
   font-size: 14px;
+  width: 100%;
+  text-align: center;
 }
 .btn:hover {
   background: #14532d;
+}
+.hero-header .btn {
+  width: auto;
+  padding: 11px 22px;
 }
 section {
   padding: 32px 18px;
@@ -272,18 +278,48 @@ h2 {
 }
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+  gap: 18px;
 }
 .card {
   background: white;
-  padding: 18px;
+  padding: 16px;
   border-radius: 12px;
   text-align: center;
   box-shadow: 0 2px 9px #00000012;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+}
+.seedling-img-box {
+  width: 100%;
+  height: 140px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  overflow: hidden;
+  position: relative;
+  color: #166534;
+}
+.seedling-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.seedling-placeholder-icon {
+  font-size: 40px;
+  line-height: 1;
+}
+.seedling-placeholder-label {
+  font-size: 11px;
+  font-weight: bold;
+  margin-top: 6px;
+  opacity: 0.85;
 }
 .card .badge {
   display: inline-block;
@@ -293,25 +329,105 @@ h2 {
   font-weight: bold;
   padding: 3px 9px;
   border-radius: 12px;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
   align-self: center;
 }
 .card h3 {
   color: #166534;
-  margin: 0 0 8px 0;
+  margin: 0 0 6px 0;
   font-size: 17px;
 }
 .card .price {
-  font-size: 17px;
+  font-size: 16px;
   font-weight: bold;
   color: #14532d;
-  margin: 8px 0 4px 0;
+  margin: 6px 0 4px 0;
 }
 .card p {
   line-height: 1.5;
-  font-size: 14px;
-  margin: 0 0 8px 0;
+  font-size: 13.5px;
+  margin: 0 0 10px 0;
 }
+
+/* Quantity Selector & Total */
+.qty-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 8px;
+  margin-top: 6px;
+}
+.qty-label {
+  display: block;
+  font-size: 12px;
+  font-weight: bold;
+  color: #334155;
+  margin-bottom: 5px;
+}
+.qty-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.qty-step-btn {
+  width: 30px;
+  height: 30px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #14532d;
+  font-weight: bold;
+  font-size: 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.qty-step-btn:hover {
+  background: #dcfce7;
+}
+.qty-input {
+  width: 68px;
+  height: 30px;
+  text-align: center;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 14px;
+  color: #14532d;
+}
+.qty-presets {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 6px;
+}
+.preset-pill {
+  background: #e2e8f0;
+  border: none;
+  border-radius: 10px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: bold;
+  color: #1e293b;
+  cursor: pointer;
+}
+.preset-pill:hover {
+  background: #bbf7d0;
+  color: #14532d;
+}
+.total-line {
+  font-size: 13px;
+  font-weight: bold;
+  color: #15803d;
+  margin-top: 6px;
+}
+.bulk-note {
+  font-size: 11px;
+  color: #b45309;
+  font-weight: bold;
+  margin-top: 3px;
+  min-height: 14px;
+}
+
 .contact-box {
   background: white;
   padding: 28px 20px;
@@ -520,138 +636,139 @@ const hamburgerSvg = `
 `;
 const closeSvg = `<span class="close-x">&times;</span>`;
 
+// Unaweza kuweka link ya picha ndani ya img: "picha.jpg" kwa kila mche
 const catalog = [
   // 1. MIEMBE
-  { cat: "miembe", nameSw: "Embe: Red Indian", nameEn: "Mango: Red Indian", price: "TSh 2,500", descSw: "Mche wa kisasa wa embe unaozaa mapema.", descEn: "Modern grafted mango seedling for early fruiting." },
-  { cat: "miembe", nameSw: "Embe: Tommy Atkins", nameEn: "Mango: Tommy Atkins", price: "TSh 2,500", descSw: "Mche wa kisasa wa embe unaozaa mapema.", descEn: "Modern grafted mango seedling for early fruiting." },
-  { cat: "miembe", nameSw: "Embe: Tanga", nameEn: "Mango: Tanga", price: "TSh 2,500", descSw: "Mche wa kisasa wa embe unaozaa mapema.", descEn: "Modern grafted mango seedling for early fruiting." },
-  { cat: "miembe", nameSw: "Embe: Palmer", nameEn: "Mango: Palmer", price: "TSh 2,500", descSw: "Mche wa kisasa wa embe unaozaa mapema.", descEn: "Modern grafted mango seedling for early fruiting." },
-  { cat: "miembe", nameSw: "Embe: Boribo", nameEn: "Mango: Boribo", price: "TSh 2,500", descSw: "Mche wa kisasa wa embe unaozaa mapema.", descEn: "Modern grafted mango seedling for early fruiting." },
-  { cat: "miembe", nameSw: "Embe: Apple Mango", nameEn: "Mango: Apple Mango", price: "TSh 2,500", descSw: "Mche wa kisasa wa embe unaozaa mapema.", descEn: "Modern grafted mango seedling for early fruiting." },
-  { cat: "miembe", nameSw: "Embe: Dodo", nameEn: "Mango: Dodo", price: "TSh 2,500", descSw: "Mche wa kisasa wa embe unaozaa mapema.", descEn: "Modern grafted mango seedling for early fruiting." },
-  { cat: "miembe", nameSw: "Embe: Kent", nameEn: "Mango: Kent", price: "TSh 2,500", descSw: "Mche wa kisasa wa embe unaozaa mapema.", descEn: "Modern grafted mango seedling for early fruiting." },
-  { cat: "miembe", nameSw: "Embe: Keith", nameEn: "Mango: Keith", price: "TSh 2,500", descSw: "Mche wa kisasa wa embe unaozaa mapema.", descEn: "Modern grafted mango seedling for early fruiting." },
-  { cat: "miembe", nameSw: "Embe: Alphonso", nameEn: "Mango: Alphonso", price: "TSh 2,500", descSw: "Mche wa kisasa wa embe unaozaa mapema.", descEn: "Modern grafted mango seedling for early fruiting." },
-  { cat: "miembe", nameSw: "Mche Mkubwa wa Embe (Mwaka 1 Kitaluni)", nameEn: "Large Mango Seedling (1 Year in Nursery)", price: "TSh 10,000", descSw: "Umekaa kitaluni takribani mwaka 1; mkulima akipanda anaanza kuvuna ndani ya mwaka 1 hadi 1.5.", descEn: "Grown in nursery for ~1 year; starts fruiting within 1 to 1.5 years after planting." },
+  { cat: "miembe", icon: "🥭", img: "", unitPrice: 2500, nameSw: "Embe: Red Indian", nameEn: "Mango: Red Indian", price: "TSh 2,500", descSw: "Mche wa kisasa wa embe unaozaa mapema.", descEn: "Modern grafted mango seedling for early fruiting." },
+  { cat: "miembe", icon: "🥭", img: "", unitPrice: 2500, nameSw: "Embe: Tommy Atkins", nameEn: "Mango: Tommy Atkins", price: "TSh 2,500", descSw: "Mche wa kisasa wa embe unaozaa mapema.", descEn: "Modern grafted mango seedling for early fruiting." },
+  { cat: "miembe", icon: "🥭", img: "", unitPrice: 2500, nameSw: "Embe: Tanga", nameEn: "Mango: Tanga", price: "TSh 2,500", descSw: "Mche wa kisasa wa embe unaozaa mapema.", descEn: "Modern grafted mango seedling for early fruiting." },
+  { cat: "miembe", icon: "🥭", img: "", unitPrice: 2500, nameSw: "Embe: Palmer", nameEn: "Mango: Palmer", price: "TSh 2,500", descSw: "Mche wa kisasa wa embe unaozaa mapema.", descEn: "Modern grafted mango seedling for early fruiting." },
+  { cat: "miembe", icon: "🥭", img: "", unitPrice: 2500, nameSw: "Embe: Boribo", nameEn: "Mango: Boribo", price: "TSh 2,500", descSw: "Mche wa kisasa wa embe unaozaa mapema.", descEn: "Modern grafted mango seedling for early fruiting." },
+  { cat: "miembe", icon: "🥭", img: "", unitPrice: 2500, nameSw: "Embe: Apple Mango", nameEn: "Mango: Apple Mango", price: "TSh 2,500", descSw: "Mche wa kisasa wa embe unaozaa mapema.", descEn: "Modern grafted mango seedling for early fruiting." },
+  { cat: "miembe", icon: "🥭", img: "", unitPrice: 2500, nameSw: "Embe: Dodo", nameEn: "Mango: Dodo", price: "TSh 2,500", descSw: "Mche wa kisasa wa embe unaozaa mapema.", descEn: "Modern grafted mango seedling for early fruiting." },
+  { cat: "miembe", icon: "🥭", img: "", unitPrice: 2500, nameSw: "Embe: Kent", nameEn: "Mango: Kent", price: "TSh 2,500", descSw: "Mche wa kisasa wa embe unaozaa mapema.", descEn: "Modern grafted mango seedling for early fruiting." },
+  { cat: "miembe", icon: "🥭", img: "", unitPrice: 2500, nameSw: "Embe: Keith", nameEn: "Mango: Keith", price: "TSh 2,500", descSw: "Mche wa kisasa wa embe unaozaa mapema.", descEn: "Modern grafted mango seedling for early fruiting." },
+  { cat: "miembe", icon: "🥭", img: "", unitPrice: 2500, nameSw: "Embe: Alphonso", nameEn: "Mango: Alphonso", price: "TSh 2,500", descSw: "Mche wa kisasa wa embe unaozaa mapema.", descEn: "Modern grafted mango seedling for early fruiting." },
+  { cat: "miembe", icon: "🌳", img: "", unitPrice: 10000, nameSw: "Mche Mkubwa wa Embe (Mwaka 1 Kitaluni)", nameEn: "Large Mango Seedling (1 Year in Nursery)", price: "TSh 10,000", descSw: "Umekaa kitaluni takribani mwaka 1; mkulima akipanda anaanza kuvuna ndani ya mwaka 1 hadi 1.5.", descEn: "Grown in nursery for ~1 year; starts fruiting within 1 to 1.5 years after planting." },
 
-  // 2. MATUNDA MENGINE (OTHERS)
-  { cat: "matunda", nameSw: "Chenza", nameEn: "Tangerine (Chenza)", price: "TSh 2,500", descSw: "Mche bora wa chenza wa kisasa.", descEn: "Quality modern tangerine seedling." },
-  { cat: "matunda", nameSw: "Ndimu", nameEn: "Lime (Ndimu)", price: "TSh 2,500", descSw: "Mche bora wa ndimu wa kisasa.", descEn: "Quality modern lime seedling." },
-  { cat: "matunda", nameSw: "Limao", nameEn: "Lemon (Limao)", price: "TSh 2,500", descSw: "Mche bora wa limao wa kisasa.", descEn: "Quality modern lemon seedling." },
-  { cat: "matunda", nameSw: "Chungwa", nameEn: "Orange", price: "TSh 2,500", descSw: "Mche bora wa chungwa wa kisasa.", descEn: "Quality modern orange seedling." },
-  { cat: "matunda", nameSw: "Strawberry", nameEn: "Strawberry", price: "TSh 3,000", descSw: "Mche wa strawberry wenye afya njema.", descEn: "Healthy strawberry seedling." },
-  { cat: "matunda", nameSw: "Pera za Kisasa", nameEn: "Improved Guava", price: "TSh 2,500", descSw: "Mche wa pera la kisasa linalozaa mapema.", descEn: "Early-fruiting improved guava seedling." },
-  { cat: "matunda", nameSw: "Komamanga", nameEn: "Pomegranate", price: "TSh 2,500", descSw: "Mche bora wa komamanga.", descEn: "Quality pomegranate seedling." },
-  { cat: "matunda", nameSw: "Passion", nameEn: "Passion Fruit", price: "TSh 2,000", descSw: "Mche wa passion wenye uzalishaji mzuri.", descEn: "High-yielding passion fruit seedling." },
-  { cat: "matunda", nameSw: "Giant Passion", nameEn: "Giant Passion Fruit", price: "TSh 2,500", descSw: "Mche wa giant passion yenye matunda makubwa.", descEn: "Large-fruited giant passion seedling." },
-  { cat: "matunda", nameSw: "Stafeli", nameEn: "Soursop (Stafeli)", price: "TSh 2,500", descSw: "Mche bora wa stafeli.", descEn: "Quality soursop seedling." },
-  { cat: "matunda", nameSw: "Topetope", nameEn: "Custard Apple (Topetope)", price: "TSh 2,500", descSw: "Mche bora wa topetope.", descEn: "Quality custard apple seedling." },
-  { cat: "matunda", nameSw: "Fenesi", nameEn: "Jackfruit (Fenesi)", price: "TSh 2,500", descSw: "Mche bora wa fenesi wa kisasa.", descEn: "Quality modern jackfruit seedling." },
-  { cat: "matunda", nameSw: "Pomelo", nameEn: "Pomelo", price: "TSh 3,000", descSw: "Mche bora wa pomelo.", descEn: "Quality pomelo seedling." },
-  { cat: "matunda", nameSw: "Mbilimbi za Juice", nameEn: "Bilimbi (Juice Variety)", price: "TSh 2,500", descSw: "Mche wa mbilimbi bora kwa juisi.", descEn: "Bilimbi seedling ideal for juice." },
-  { cat: "matunda", nameSw: "Star Fruit", nameEn: "Star Fruit", price: "TSh 2,500", descSw: "Mche wa star fruit.", descEn: "Star fruit seedling." },
-  { cat: "matunda", nameSw: "Karambola (Star Fruit)", nameEn: "Carambola (Star Fruit)", price: "TSh 3,000", descSw: "Mche wa karambola (star fruit) ulioimarishwa.", descEn: "Selected carambola (star fruit) seedling." },
-  { cat: "matunda", nameSw: "Papai za Kisasa", nameEn: "Improved Papaya", price: "TSh 2,500", descSw: "Mche wa papai la kisasa linalozaa mapema.", descEn: "Early-fruiting improved papaya seedling." },
-  { cat: "matunda", nameSw: "Chikichi Aina ya Tenera", nameEn: "Oil Palm (Tenera Variety)", price: "TSh 5,000", descSw: "Mche bora wa chikichi aina ya Tenera.", descEn: "High-yielding Tenera oil palm seedling." },
-  { cat: "matunda", nameSw: "Mchikichi", nameEn: "Oil Palm Seedling", price: "TSh 5,000", descSw: "Mche bora wa mchikichi.", descEn: "Quality oil palm seedling." },
-  { cat: "matunda", nameSw: "Zabibu", nameEn: "Grapevine (Zabibu)", price: "TSh 4,000", descSw: "Mche bora wa zabibu.", descEn: "Quality grapevine seedling." },
-  { cat: "matunda", nameSw: "Tini (Fig Fruit)", nameEn: "Fig Fruit (Tini)", price: "TSh 15,000", descSw: "Mche wa matunda ya tini (fig).", descEn: "Quality fig fruit seedling." },
-  { cat: "matunda", nameSw: "Kiwifruit", nameEn: "Kiwifruit", price: "TSh 15,000", descSw: "Mche wa matunda ya kiwi.", descEn: "Quality kiwifruit seedling." },
-  { cat: "matunda", nameSw: "Dragon Fruits", nameEn: "Dragon Fruit", price: "TSh 10,000", descSw: "Vipandikizi vya dragon fruit vyenye mizizi imara.", descEn: "Well-rooted dragon fruit cuttings." },
-  { cat: "matunda", nameSw: "Shokishoki", nameEn: "Rambutan (Shokishoki)", price: "TSh 5,000", descSw: "Mche bora wa shokishoki.", descEn: "Quality rambutan seedling." },
-  { cat: "matunda", nameSw: "Dolian", nameEn: "Durian (Dolian)", price: "TSh 5,000", descSw: "Mche bora wa dolian.", descEn: "Quality durian seedling." },
-  { cat: "matunda", nameSw: "Gooseberry", nameEn: "Gooseberry", price: "TSh 3,000", descSw: "Mche bora wa gooseberry.", descEn: "Quality gooseberry seedling." },
-  { cat: "matunda", nameSw: "Mulberry", nameEn: "Mulberry", price: "TSh 3,000", descSw: "Mche bora wa mulberry.", descEn: "Quality mulberry seedling." },
-  { cat: "matunda", nameSw: "Blackberry", nameEn: "Blackberry", price: "TSh 3,000", descSw: "Mche bora wa blackberry.", descEn: "Quality blackberry seedling." },
-  { cat: "matunda", nameSw: "Korosho za Kisasa", nameEn: "Improved Cashew", price: "TSh 2,500", descSw: "Mche wa korosho za kisasa zinazozaa mapema.", descEn: "Early-fruiting improved cashew seedling." },
-  { cat: "matunda", nameSw: "Nazi za Muda Mfupi", nameEn: "Dwarf / Early Coconut", price: "TSh 9,000", descSw: "Mche wa mnazi wa muda mfupi.", descEn: "Early-bearing dwarf coconut seedling." },
-  { cat: "matunda", nameSw: "Tende", nameEn: "Date Palm (Tende)", price: "TSh 7,000", descSw: "Mche bora wa tende.", descEn: "Quality date palm seedling." },
-  { cat: "matunda", nameSw: "Apple za Afrika Kusini", nameEn: "South African Apple", price: "TSh 9,000", descSw: "Mche wa apple kutoka Afrika Kusini.", descEn: "South African apple seedling." },
-  { cat: "matunda", nameSw: "Apple (Mche Mdogo)", nameEn: "Apple (Small Seedling)", price: "TSh 2,500", descSw: "Mche mdogo wa apple wenye afya njema.", descEn: "Healthy small apple seedling." },
-  { cat: "matunda", nameSw: "Apple Aina ya Anna (Mche Mkubwa)", nameEn: "Anna Apple (Large Seedling)", price: "TSh 10,000", descSw: "Mche mkubwa wa apple aina ya Anna.", descEn: "Large vigorous Anna apple seedling." },
-  { cat: "matunda", nameSw: "Tofaa", nameEn: "Malay Apple / Tofaa", price: "TSh 8,000", descSw: "Mche bora wa tofaa.", descEn: "Quality tofaa seedling." },
-  { cat: "matunda", nameSw: "Parachichi Hass", nameEn: "Hass Avocado", price: "TSh 2,500", descSw: "Mche wa kisasa wa parachichi Hass.", descEn: "Modern grafted Hass avocado seedling." },
-  { cat: "matunda", nameSw: "Parachichi za Burundi", nameEn: "Burundi Avocado", price: "TSh 4,000", descSw: "Mche wa parachichi aina ya Burundi.", descEn: "Burundi variety avocado seedling." },
-  { cat: "matunda", nameSw: "Zaituni", nameEn: "Olive (Zaituni)", price: "TSh 5,000", descSw: "Mche bora wa zaituni.", descEn: "Quality olive seedling." },
-  { cat: "matunda", nameSw: "Peas (Pears)", nameEn: "Pears", price: "TSh 9,000", descSw: "Mche bora wa pears.", descEn: "Quality pear seedling." },
-  { cat: "matunda", nameSw: "Plums", nameEn: "Plums", price: "TSh 9,000", descSw: "Mche bora wa plums.", descEn: "Quality plum seedling." },
-  { cat: "matunda", nameSw: "Peaches", nameEn: "Peaches", price: "TSh 9,000", descSw: "Mche bora wa peaches.", descEn: "Quality peach seedling." },
-  { cat: "matunda", nameSw: "Macadamia Nuts", nameEn: "Macadamia Nuts", price: "TSh 5,000", descSw: "Mche bora wa macadamia nuts.", descEn: "Quality macadamia nut seedling." },
-  { cat: "matunda", nameSw: "Madalance", nameEn: "Mandarin (Madalance)", price: "TSh 2,500", descSw: "Mche bora wa madalance.", descEn: "Quality mandarin seedling." },
-  { cat: "matunda", nameSw: "Barungi", nameEn: "Barungi", price: "TSh 2,500", descSw: "Mche bora wa barungi.", descEn: "Quality barungi seedling." },
-  { cat: "matunda", nameSw: "Shelisheli", nameEn: "Breadfruit (Shelisheli)", price: "TSh 15,000", descSw: "Mche bora wa shelisheli.", descEn: "Quality breadfruit seedling." },
+  // 2. MATUNDA MENGINE
+  { cat: "matunda", icon: "🍊", img: "", unitPrice: 2500, nameSw: "Chenza", nameEn: "Tangerine (Chenza)", price: "TSh 2,500", descSw: "Mche bora wa chenza wa kisasa.", descEn: "Quality modern tangerine seedling." },
+  { cat: "matunda", icon: "🍋", img: "", unitPrice: 2500, nameSw: "Ndimu", nameEn: "Lime (Ndimu)", price: "TSh 2,500", descSw: "Mche bora wa ndimu wa kisasa.", descEn: "Quality modern lime seedling." },
+  { cat: "matunda", icon: "🍋", img: "", unitPrice: 2500, nameSw: "Limao", nameEn: "Lemon (Limao)", price: "TSh 2,500", descSw: "Mche bora wa limao wa kisasa.", descEn: "Quality modern lemon seedling." },
+  { cat: "matunda", icon: "🍊", img: "", unitPrice: 2500, nameSw: "Chungwa", nameEn: "Orange", price: "TSh 2,500", descSw: "Mche bora wa chungwa wa kisasa.", descEn: "Quality modern orange seedling." },
+  { cat: "matunda", icon: "🍓", img: "", unitPrice: 3000, nameSw: "Strawberry", nameEn: "Strawberry", price: "TSh 3,000", descSw: "Mche wa strawberry wenye afya njema.", descEn: "Healthy strawberry seedling." },
+  { cat: "matunda", icon: "🍈", img: "", unitPrice: 2500, nameSw: "Pera za Kisasa", nameEn: "Improved Guava", price: "TSh 2,500", descSw: "Mche wa pera la kisasa linalozaa mapema.", descEn: "Early-fruiting improved guava seedling." },
+  { cat: "matunda", icon: "🍎", img: "", unitPrice: 2500, nameSw: "Komamanga", nameEn: "Pomegranate", price: "TSh 2,500", descSw: "Mche bora wa komamanga.", descEn: "Quality pomegranate seedling." },
+  { cat: "matunda", icon: "🟣", img: "", unitPrice: 2000, nameSw: "Passion", nameEn: "Passion Fruit", price: "TSh 2,000", descSw: "Mche wa passion wenye uzalishaji mzuri.", descEn: "High-yielding passion fruit seedling." },
+  { cat: "matunda", icon: "🟣", img: "", unitPrice: 2500, nameSw: "Giant Passion", nameEn: "Giant Passion Fruit", price: "TSh 2,500", descSw: "Mche wa giant passion yenye matunda makubwa.", descEn: "Large-fruited giant passion seedling." },
+  { cat: "matunda", icon: "🍈", img: "", unitPrice: 2500, nameSw: "Stafeli", nameEn: "Soursop (Stafeli)", price: "TSh 2,500", descSw: "Mche bora wa stafeli.", descEn: "Quality soursop seedling." },
+  { cat: "matunda", icon: "🍈", img: "", unitPrice: 2500, nameSw: "Topetope", nameEn: "Custard Apple (Topetope)", price: "TSh 2,500", descSw: "Mche bora wa topetope.", descEn: "Quality custard apple seedling." },
+  { cat: "matunda", icon: "🍈", img: "", unitPrice: 2500, nameSw: "Fenesi", nameEn: "Jackfruit (Fenesi)", price: "TSh 2,500", descSw: "Mche bora wa fenesi wa kisasa.", descEn: "Quality modern jackfruit seedling." },
+  { cat: "matunda", icon: "🍊", img: "", unitPrice: 3000, nameSw: "Pomelo", nameEn: "Pomelo", price: "TSh 3,000", descSw: "Mche bora wa pomelo.", descEn: "Quality pomelo seedling." },
+  { cat: "matunda", icon: "🥒", img: "", unitPrice: 2500, nameSw: "Mbilimbi za Juice", nameEn: "Bilimbi (Juice Variety)", price: "TSh 2,500", descSw: "Mche wa mbilimbi bora kwa juisi.", descEn: "Bilimbi seedling ideal for juice." },
+  { cat: "matunda", icon: "⭐", img: "", unitPrice: 2500, nameSw: "Star Fruit", nameEn: "Star Fruit", price: "TSh 2,500", descSw: "Mche wa star fruit.", descEn: "Star fruit seedling." },
+  { cat: "matunda", icon: "⭐", img: "", unitPrice: 3000, nameSw: "Karambola (Star Fruit)", nameEn: "Carambola (Star Fruit)", price: "TSh 3,000", descSw: "Mche wa karambola (star fruit) ulioimarishwa.", descEn: "Selected carambola (star fruit) seedling." },
+  { cat: "matunda", icon: "🍈", img: "", unitPrice: 2500, nameSw: "Papai za Kisasa", nameEn: "Improved Papaya", price: "TSh 2,500", descSw: "Mche wa papai la kisasa linalozaa mapema.", descEn: "Early-fruiting improved papaya seedling." },
+  { cat: "matunda", icon: "🌴", img: "", unitPrice: 5000, nameSw: "Chikichi Aina ya Tenera", nameEn: "Oil Palm (Tenera Variety)", price: "TSh 5,000", descSw: "Mche bora wa chikichi aina ya Tenera.", descEn: "High-yielding Tenera oil palm seedling." },
+  { cat: "matunda", icon: "🌴", img: "", unitPrice: 5000, nameSw: "Mchikichi", nameEn: "Oil Palm Seedling", price: "TSh 5,000", descSw: "Mche bora wa mchikichi.", descEn: "Quality oil palm seedling." },
+  { cat: "matunda", icon: "🍇", img: "", unitPrice: 4000, nameSw: "Zabibu", nameEn: "Grapevine (Zabibu)", price: "TSh 4,000", descSw: "Mche bora wa zabibu.", descEn: "Quality grapevine seedling." },
+  { cat: "matunda", icon: "🍐", img: "", unitPrice: 15000, nameSw: "Tini (Fig Fruit)", nameEn: "Fig Fruit (Tini)", price: "TSh 15,000", descSw: "Mche wa matunda ya tini (fig).", descEn: "Quality fig fruit seedling." },
+  { cat: "matunda", icon: "🥝", img: "", unitPrice: 15000, nameSw: "Kiwifruit", nameEn: "Kiwifruit", price: "TSh 15,000", descSw: "Mche wa matunda ya kiwi.", descEn: "Quality kiwifruit seedling." },
+  { cat: "matunda", icon: "🐉", img: "", unitPrice: 10000, nameSw: "Dragon Fruits", nameEn: "Dragon Fruit", price: "TSh 10,000", descSw: "Vipandikizi vya dragon fruit vyenye mizizi imara.", descEn: "Well-rooted dragon fruit cuttings." },
+  { cat: "matunda", icon: "🍒", img: "", unitPrice: 5000, nameSw: "Shokishoki", nameEn: "Rambutan (Shokishoki)", price: "TSh 5,000", descSw: "Mche bora wa shokishoki.", descEn: "Quality rambutan seedling." },
+  { cat: "matunda", icon: "🍈", img: "", unitPrice: 5000, nameSw: "Dolian", nameEn: "Durian (Dolian)", price: "TSh 5,000", descSw: "Mche bora wa dolian.", descEn: "Quality durian seedling." },
+  { cat: "matunda", icon: "🫐", img: "", unitPrice: 3000, nameSw: "Gooseberry", nameEn: "Gooseberry", price: "TSh 3,000", descSw: "Mche bora wa gooseberry.", descEn: "Quality gooseberry seedling." },
+  { cat: "matunda", icon: "🫐", img: "", unitPrice: 3000, nameSw: "Mulberry", nameEn: "Mulberry", price: "TSh 3,000", descSw: "Mche bora wa mulberry.", descEn: "Quality mulberry seedling." },
+  { cat: "matunda", icon: "🫐", img: "", unitPrice: 3000, nameSw: "Blackberry", nameEn: "Blackberry", price: "TSh 3,000", descSw: "Mche bora wa blackberry.", descEn: "Quality blackberry seedling." },
+  { cat: "matunda", icon: "🌰", img: "", unitPrice: 2500, nameSw: "Korosho za Kisasa", nameEn: "Improved Cashew", price: "TSh 2,500", descSw: "Mche wa korosho za kisasa zinazozaa mapema.", descEn: "Early-fruiting improved cashew seedling." },
+  { cat: "matunda", icon: "🥥", img: "", unitPrice: 9000, nameSw: "Nazi za Muda Mfupi", nameEn: "Dwarf / Early Coconut", price: "TSh 9,000", descSw: "Mche wa mnazi wa muda mfupi.", descEn: "Early-bearing dwarf coconut seedling." },
+  { cat: "matunda", icon: "🌴", img: "", unitPrice: 7000, nameSw: "Tende", nameEn: "Date Palm (Tende)", price: "TSh 7,000", descSw: "Mche bora wa tende.", descEn: "Quality date palm seedling." },
+  { cat: "matunda", icon: "🍎", img: "", unitPrice: 9000, nameSw: "Apple za Afrika Kusini", nameEn: "South African Apple", price: "TSh 9,000", descSw: "Mche wa apple kutoka Afrika Kusini.", descEn: "South African apple seedling." },
+  { cat: "matunda", icon: "🍏", img: "", unitPrice: 2500, nameSw: "Apple (Mche Mdogo)", nameEn: "Apple (Small Seedling)", price: "TSh 2,500", descSw: "Mche mdogo wa apple wenye afya njema.", descEn: "Healthy small apple seedling." },
+  { cat: "matunda", icon: "🍎", img: "", unitPrice: 10000, nameSw: "Apple Aina ya Anna (Mche Mkubwa)", nameEn: "Anna Apple (Large Seedling)", price: "TSh 10,000", descSw: "Mche mkubwa wa apple aina ya Anna.", descEn: "Large vigorous Anna apple seedling." },
+  { cat: "matunda", icon: "🍎", img: "", unitPrice: 8000, nameSw: "Tofaa", nameEn: "Malay Apple / Tofaa", price: "TSh 8,000", descSw: "Mche bora wa tofaa.", descEn: "Quality tofaa seedling." },
+  { cat: "matunda", icon: "🥑", img: "", unitPrice: 2500, nameSw: "Parachichi Hass", nameEn: "Hass Avocado", price: "TSh 2,500", descSw: "Mche wa kisasa wa parachichi Hass.", descEn: "Modern grafted Hass avocado seedling." },
+  { cat: "matunda", icon: "🥑", img: "", unitPrice: 4000, nameSw: "Parachichi za Burundi", nameEn: "Burundi Avocado", price: "TSh 4,000", descSw: "Mche wa parachichi aina ya Burundi.", descEn: "Burundi variety avocado seedling." },
+  { cat: "matunda", icon: "🫒", img: "", unitPrice: 5000, nameSw: "Zaituni", nameEn: "Olive (Zaituni)", price: "TSh 5,000", descSw: "Mche bora wa zaituni.", descEn: "Quality olive seedling." },
+  { cat: "matunda", icon: "🍐", img: "", unitPrice: 9000, nameSw: "Peas (Pears)", nameEn: "Pears", price: "TSh 9,000", descSw: "Mche bora wa pears.", descEn: "Quality pear seedling." },
+  { cat: "matunda", icon: "🍑", img: "", unitPrice: 9000, nameSw: "Plums", nameEn: "Plums", price: "TSh 9,000", descSw: "Mche bora wa plums.", descEn: "Quality plum seedling." },
+  { cat: "matunda", icon: "🍑", img: "", unitPrice: 9000, nameSw: "Peaches", nameEn: "Peaches", price: "TSh 9,000", descSw: "Mche bora wa peaches.", descEn: "Quality peach seedling." },
+  { cat: "matunda", icon: "🌰", img: "", unitPrice: 5000, nameSw: "Macadamia Nuts", nameEn: "Macadamia Nuts", price: "TSh 5,000", descSw: "Mche bora wa macadamia nuts.", descEn: "Quality macadamia nut seedling." },
+  { cat: "matunda", icon: "🍊", img: "", unitPrice: 2500, nameSw: "Madalance", nameEn: "Mandarin (Madalance)", price: "TSh 2,500", descSw: "Mche bora wa madalance.", descEn: "Quality mandarin seedling." },
+  { cat: "matunda", icon: "🍈", img: "", unitPrice: 2500, nameSw: "Barungi", nameEn: "Barungi", price: "TSh 2,500", descSw: "Mche bora wa barungi.", descEn: "Quality barungi seedling." },
+  { cat: "matunda", icon: "🍈", img: "", unitPrice: 15000, nameSw: "Shelisheli", nameEn: "Breadfruit (Shelisheli)", price: "TSh 15,000", descSw: "Mche bora wa shelisheli.", descEn: "Quality breadfruit seedling." },
 
   // 3. MIGOMBA
-  { cat: "migomba", nameSw: "Mgomba: Mzuzu", nameEn: "Banana: Mzuzu", price: "TSh 3,000", descSw: "Mche wa mgomba usio na magonjwa.", descEn: "Disease-free banana seedling." },
-  { cat: "migomba", nameSw: "Mgomba: Mshale", nameEn: "Banana: Mshale", price: "TSh 3,000", descSw: "Mche wa mgomba usio na magonjwa.", descEn: "Disease-free banana seedling." },
-  { cat: "migomba", nameSw: "Mgomba: Malindi", nameEn: "Banana: Malindi", price: "TSh 3,000", descSw: "Mche wa mgomba usio na magonjwa.", descEn: "Disease-free banana seedling." },
-  { cat: "migomba", nameSw: "Mgomba: Kisukari", nameEn: "Banana: Kisukari", price: "TSh 3,000", descSw: "Mche wa mgomba usio na magonjwa.", descEn: "Disease-free banana seedling." },
-  { cat: "migomba", nameSw: "Mgomba: Mkono wa Tembo", nameEn: "Banana: Mkono wa Tembo", price: "TSh 3,000", descSw: "Mche wa mgomba usio na magonjwa.", descEn: "Disease-free banana seedling." },
-  { cat: "migomba", nameSw: "Mgomba: FHIA", nameEn: "Banana: FHIA", price: "TSh 3,000", descSw: "Mche wa mgomba wa kisasa aina ya FHIA.", descEn: "Modern high-yield FHIA banana seedling." },
-  { cat: "migomba", nameSw: "Mgomba: Bukoba", nameEn: "Banana: Bukoba", price: "TSh 3,000", descSw: "Mche wa mgomba usio na magonjwa.", descEn: "Disease-free banana seedling." },
-  { cat: "migomba", nameSw: "Mgomba: Mtwike na Mingine", nameEn: "Banana: Mtwike & Others", price: "TSh 3,000", descSw: "Miche ya migomba aina ya Mtwike na nyinginezo.", descEn: "Mtwike and other banana varieties." },
+  { cat: "migomba", icon: "🍌", img: "", unitPrice: 3000, nameSw: "Mgomba: Mzuzu", nameEn: "Banana: Mzuzu", price: "TSh 3,000", descSw: "Mche wa mgomba usio na magonjwa.", descEn: "Disease-free banana seedling." },
+  { cat: "migomba", icon: "🍌", img: "", unitPrice: 3000, nameSw: "Mgomba: Mshale", nameEn: "Banana: Mshale", price: "TSh 3,000", descSw: "Mche wa mgomba usio na magonjwa.", descEn: "Disease-free banana seedling." },
+  { cat: "migomba", icon: "🍌", img: "", unitPrice: 3000, nameSw: "Mgomba: Malindi", nameEn: "Banana: Malindi", price: "TSh 3,000", descSw: "Mche wa mgomba usio na magonjwa.", descEn: "Disease-free banana seedling." },
+  { cat: "migomba", icon: "🍌", img: "", unitPrice: 3000, nameSw: "Mgomba: Kisukari", nameEn: "Banana: Kisukari", price: "TSh 3,000", descSw: "Mche wa mgomba usio na magonjwa.", descEn: "Disease-free banana seedling." },
+  { cat: "migomba", icon: "🍌", img: "", unitPrice: 3000, nameSw: "Mgomba: Mkono wa Tembo", nameEn: "Banana: Mkono wa Tembo", price: "TSh 3,000", descSw: "Mche wa mgomba usio na magonjwa.", descEn: "Disease-free banana seedling." },
+  { cat: "migomba", icon: "🍌", img: "", unitPrice: 3000, nameSw: "Mgomba: FHIA", nameEn: "Banana: FHIA", price: "TSh 3,000", descSw: "Mche wa mgomba wa kisasa aina ya FHIA.", descEn: "Modern high-yield FHIA banana seedling." },
+  { cat: "migomba", icon: "🍌", img: "", unitPrice: 3000, nameSw: "Mgomba: Bukoba", nameEn: "Banana: Bukoba", price: "TSh 3,000", descSw: "Mche wa mgomba usio na magonjwa.", descEn: "Disease-free banana seedling." },
+  { cat: "migomba", icon: "🍌", img: "", unitPrice: 3000, nameSw: "Mgomba: Mtwike na Mingine", nameEn: "Banana: Mtwike & Others", price: "TSh 3,000", descSw: "Miche ya migomba aina ya Mtwike na nyinginezo.", descEn: "Mtwike and other banana varieties." },
 
   // 4. VIUNGO
-  { cat: "viungo", nameSw: "Germany Tea", nameEn: "German Chamomile / Germany Tea", price: "TSh 4,000", descSw: "Mche bora wa kiungo na chai ya asili.", descEn: "Quality herb and tea seedling." },
-  { cat: "viungo", nameSw: "Mint Sauce", nameEn: "Mint Sauce Herb", price: "TSh 4,000", descSw: "Mche wa kiungo chenye harufu nzuri.", descEn: "Aromatic culinary herb seedling." },
-  { cat: "viungo", nameSw: "Rosemary", nameEn: "Rosemary", price: "TSh 4,000", descSw: "Mche wa rosemary kwa viungo na afya.", descEn: "Rosemary herb seedling." },
-  { cat: "viungo", nameSw: "Cocoa", nameEn: "Cocoa", price: "TSh 4,000", descSw: "Mche bora wa kakao.", descEn: "Quality cocoa seedling." },
-  { cat: "viungo", nameSw: "Mint", nameEn: "Mint", price: "TSh 4,000", descSw: "Mche wa mint.", descEn: "Fresh mint seedling." },
-  { cat: "viungo", nameSw: "Mdalasini", nameEn: "Cinnamon (Mdalasini)", price: "TSh 4,000", descSw: "Mche bora wa mdalasini.", descEn: "Quality cinnamon seedling." },
-  { cat: "viungo", nameSw: "Ukwaju", nameEn: "Tamarind (Ukwaju)", price: "TSh 2,500", descSw: "Mche bora wa ukwaju.", descEn: "Quality tamarind seedling." },
-  { cat: "viungo", nameSw: "Hina (Ndogo / Kubwa)", nameEn: "Henna (Small / Large)", price: "TSh 4,000 / 10,000", descSw: "Mche wa hina mdogo Tsh 4,000 na mkubwa Tsh 10,000.", descEn: "Small henna seedling TSh 4,000; large TSh 10,000." },
-  { cat: "viungo", nameSw: "Iliki", nameEn: "Cardamom (Iliki)", price: "TSh 4,000", descSw: "Mche bora wa iliki.", descEn: "Quality cardamom seedling." },
-  { cat: "viungo", nameSw: "Karafuu", nameEn: "Clove (Karafuu)", price: "TSh 4,000", descSw: "Mche bora wa karafuu.", descEn: "Quality clove seedling." },
-  { cat: "viungo", nameSw: "Calendula", nameEn: "Calendula", price: "TSh 4,000", descSw: "Mche wa calendula.", descEn: "Calendula herb seedling." },
-  { cat: "viungo", nameSw: "Lavender", nameEn: "Lavender", price: "TSh 4,000", descSw: "Mche wa lavender.", descEn: "Lavender herb seedling." },
-  { cat: "viungo", nameSw: "Yarrow", nameEn: "Yarrow", price: "TSh 4,000", descSw: "Mche wa yarrow.", descEn: "Yarrow herb seedling." },
-  { cat: "viungo", nameSw: "Sweet Thyme", nameEn: "Sweet Thyme", price: "TSh 4,000", descSw: "Mche wa sweet thyme.", descEn: "Sweet thyme herb seedling." },
-  { cat: "viungo", nameSw: "Catnip", nameEn: "Catnip", price: "TSh 4,000", descSw: "Mche wa catnip.", descEn: "Catnip herb seedling." },
-  { cat: "viungo", nameSw: "Greek Oregano", nameEn: "Greek Oregano", price: "TSh 4,000", descSw: "Mche wa Greek oregano.", descEn: "Greek oregano herb seedling." },
-  { cat: "viungo", nameSw: "Chocolate Mint", nameEn: "Chocolate Mint", price: "TSh 4,000", descSw: "Mche wa chocolate mint.", descEn: "Chocolate mint herb seedling." },
-  { cat: "viungo", nameSw: "Spearmint", nameEn: "Spearmint", price: "TSh 4,000", descSw: "Mche wa spearmint.", descEn: "Spearmint herb seedling." },
-  { cat: "viungo", nameSw: "Applemint", nameEn: "Applemint", price: "TSh 4,000", descSw: "Mche wa applemint.", descEn: "Applemint herb seedling." },
-  { cat: "viungo", nameSw: "Marjoram", nameEn: "Marjoram", price: "TSh 4,000", descSw: "Mche wa marjoram.", descEn: "Marjoram herb seedling." },
-  { cat: "viungo", nameSw: "Lemon Verbena", nameEn: "Lemon Verbena", price: "TSh 5,000", descSw: "Mche wa lemon verbena.", descEn: "Lemon verbena herb seedling." },
-  { cat: "viungo", nameSw: "Sage", nameEn: "Sage", price: "TSh 4,000", descSw: "Mche wa sage.", descEn: "Sage herb seedling." },
+  { cat: "viungo", icon: "🌿", img: "", unitPrice: 4000, nameSw: "Germany Tea", nameEn: "German Chamomile / Germany Tea", price: "TSh 4,000", descSw: "Mche bora wa kiungo na chai ya asili.", descEn: "Quality herb and tea seedling." },
+  { cat: "viungo", icon: "🌿", img: "", unitPrice: 4000, nameSw: "Mint Sauce", nameEn: "Mint Sauce Herb", price: "TSh 4,000", descSw: "Mche wa kiungo chenye harufu nzuri.", descEn: "Aromatic culinary herb seedling." },
+  { cat: "viungo", icon: "🌿", img: "", unitPrice: 4000, nameSw: "Rosemary", nameEn: "Rosemary", price: "TSh 4,000", descSw: "Mche wa rosemary kwa viungo na afya.", descEn: "Rosemary herb seedling." },
+  { cat: "viungo", icon: "🍫", img: "", unitPrice: 4000, nameSw: "Cocoa", nameEn: "Cocoa", price: "TSh 4,000", descSw: "Mche bora wa kakao.", descEn: "Quality cocoa seedling." },
+  { cat: "viungo", icon: "🌿", img: "", unitPrice: 4000, nameSw: "Mint", nameEn: "Mint", price: "TSh 4,000", descSw: "Mche wa mint.", descEn: "Fresh mint seedling." },
+  { cat: "viungo", icon: "🪵", img: "", unitPrice: 4000, nameSw: "Mdalasini", nameEn: "Cinnamon (Mdalasini)", price: "TSh 4,000", descSw: "Mche bora wa mdalasini.", descEn: "Quality cinnamon seedling." },
+  { cat: "viungo", icon: "🌱", img: "", unitPrice: 2500, nameSw: "Ukwaju", nameEn: "Tamarind (Ukwaju)", price: "TSh 2,500", descSw: "Mche bora wa ukwaju.", descEn: "Quality tamarind seedling." },
+  { cat: "viungo", icon: "🌿", img: "", unitPrice: 4000, nameSw: "Hina (Ndogo / Kubwa)", nameEn: "Henna (Small / Large)", price: "TSh 4,000 / 10,000", descSw: "Mche wa hina mdogo Tsh 4,000 na mkubwa Tsh 10,000.", descEn: "Small henna seedling TSh 4,000; large TSh 10,000." },
+  { cat: "viungo", icon: "🌱", img: "", unitPrice: 4000, nameSw: "Iliki", nameEn: "Cardamom (Iliki)", price: "TSh 4,000", descSw: "Mche bora wa iliki.", descEn: "Quality cardamom seedling." },
+  { cat: "viungo", icon: "🌱", img: "", unitPrice: 4000, nameSw: "Karafuu", nameEn: "Clove (Karafuu)", price: "TSh 4,000", descSw: "Mche bora wa karafuu.", descEn: "Quality clove seedling." },
+  { cat: "viungo", icon: "🌼", img: "", unitPrice: 4000, nameSw: "Calendula", nameEn: "Calendula", price: "TSh 4,000", descSw: "Mche wa calendula.", descEn: "Calendula herb seedling." },
+  { cat: "viungo", icon: "💜", img: "", unitPrice: 4000, nameSw: "Lavender", nameEn: "Lavender", price: "TSh 4,000", descSw: "Mche wa lavender.", descEn: "Lavender herb seedling." },
+  { cat: "viungo", icon: "🌿", img: "", unitPrice: 4000, nameSw: "Yarrow", nameEn: "Yarrow", price: "TSh 4,000", descSw: "Mche wa yarrow.", descEn: "Yarrow herb seedling." },
+  { cat: "viungo", icon: "🌿", img: "", unitPrice: 4000, nameSw: "Sweet Thyme", nameEn: "Sweet Thyme", price: "TSh 4,000", descSw: "Mche wa sweet thyme.", descEn: "Sweet thyme herb seedling." },
+  { cat: "viungo", icon: "🌿", img: "", unitPrice: 4000, nameSw: "Catnip", nameEn: "Catnip", price: "TSh 4,000", descSw: "Mche wa catnip.", descEn: "Catnip herb seedling." },
+  { cat: "viungo", icon: "🌿", img: "", unitPrice: 4000, nameSw: "Greek Oregano", nameEn: "Greek Oregano", price: "TSh 4,000", descSw: "Mche wa Greek oregano.", descEn: "Greek oregano herb seedling." },
+  { cat: "viungo", icon: "🌿", img: "", unitPrice: 4000, nameSw: "Chocolate Mint", nameEn: "Chocolate Mint", price: "TSh 4,000", descSw: "Mche wa chocolate mint.", descEn: "Chocolate mint herb seedling." },
+  { cat: "viungo", icon: "🌿", img: "", unitPrice: 4000, nameSw: "Spearmint", nameEn: "Spearmint", price: "TSh 4,000", descSw: "Mche wa spearmint.", descEn: "Spearmint herb seedling." },
+  { cat: "viungo", icon: "🌿", img: "", unitPrice: 4000, nameSw: "Applemint", nameEn: "Applemint", price: "TSh 4,000", descSw: "Mche wa applemint.", descEn: "Applemint herb seedling." },
+  { cat: "viungo", icon: "🌿", img: "", unitPrice: 4000, nameSw: "Marjoram", nameEn: "Marjoram", price: "TSh 4,000", descSw: "Mche wa marjoram.", descEn: "Marjoram herb seedling." },
+  { cat: "viungo", icon: "🌿", img: "", unitPrice: 5000, nameSw: "Lemon Verbena", nameEn: "Lemon Verbena", price: "TSh 5,000", descSw: "Mche wa lemon verbena.", descEn: "Lemon verbena herb seedling." },
+  { cat: "viungo", icon: "🌿", img: "", unitPrice: 4000, nameSw: "Sage", nameEn: "Sage", price: "TSh 4,000", descSw: "Mche wa sage.", descEn: "Sage herb seedling." },
 
   // 5. MBAO
-  { cat: "mbao", nameSw: "Mitiki (Teak)", nameEn: "Teak (Mitiki)", price: "TSh 1,000", descSw: "Mche bora wa mti wa mbao (Mitiki).", descEn: "Quality teak timber seedling." },
-  { cat: "mbao", nameSw: "Mikongo", nameEn: "Afzelia (Mikongo)", price: "TSh 1,000", descSw: "Mche bora wa mti wa mbao (Mikongo).", descEn: "Quality mikongo timber seedling." },
-  { cat: "mbao", nameSw: "Mkangazi", nameEn: "African Mahogany (Mkangazi)", price: "TSh 1,000", descSw: "Mche bora wa mkangazi.", descEn: "Quality African mahogany seedling." },
-  { cat: "mbao", nameSw: "Mkaratusi", nameEn: "Eucalyptus (Mkaratusi)", price: "TSh 1,000", descSw: "Mche bora wa mkaratusi.", descEn: "Quality eucalyptus timber seedling." },
-  { cat: "mbao", nameSw: "Grevillea", nameEn: "Grevillea", price: "TSh 1,000", descSw: "Mche bora wa grevillea.", descEn: "Quality grevillea timber seedling." },
-  { cat: "mbao", nameSw: "Msedelela", nameEn: "Cedrela (Msedelela)", price: "TSh 1,000", descSw: "Mche bora wa msedelela.", descEn: "Quality cedrela timber seedling." },
-  { cat: "mbao", nameSw: "Mvule", nameEn: "Mvule (Iroko)", price: "TSh 1,000", descSw: "Mche bora wa mvule.", descEn: "Quality mvule timber seedling." },
+  { cat: "mbao", icon: "🌲", img: "", unitPrice: 1000, nameSw: "Mitiki (Teak)", nameEn: "Teak (Mitiki)", price: "TSh 1,000", descSw: "Mche bora wa mti wa mbao (Mitiki).", descEn: "Quality teak timber seedling." },
+  { cat: "mbao", icon: "🌲", img: "", unitPrice: 1000, nameSw: "Mikongo", nameEn: "Afzelia (Mikongo)", price: "TSh 1,000", descSw: "Mche bora wa mti wa mbao (Mikongo).", descEn: "Quality mikongo timber seedling." },
+  { cat: "mbao", icon: "🌲", img: "", unitPrice: 1000, nameSw: "Mkangazi", nameEn: "African Mahogany (Mkangazi)", price: "TSh 1,000", descSw: "Mche bora wa mkangazi.", descEn: "Quality African mahogany seedling." },
+  { cat: "mbao", icon: "🌲", img: "", unitPrice: 1000, nameSw: "Mkaratusi", nameEn: "Eucalyptus (Mkaratusi)", price: "TSh 1,000", descSw: "Mche bora wa mkaratusi.", descEn: "Quality eucalyptus timber seedling." },
+  { cat: "mbao", icon: "🌲", img: "", unitPrice: 1000, nameSw: "Grevillea", nameEn: "Grevillea", price: "TSh 1,000", descSw: "Mche bora wa grevillea.", descEn: "Quality grevillea timber seedling." },
+  { cat: "mbao", icon: "🌲", img: "", unitPrice: 1000, nameSw: "Msedelela", nameEn: "Cedrela (Msedelela)", price: "TSh 1,000", descSw: "Mche bora wa msedelela.", descEn: "Quality cedrela timber seedling." },
+  { cat: "mbao", icon: "🌲", img: "", unitPrice: 1000, nameSw: "Mvule", nameEn: "Mvule (Iroko)", price: "TSh 1,000", descSw: "Mche bora wa mvule.", descEn: "Quality mvule timber seedling." },
 
   // 6. KIVULI
-  { cat: "kivuli", nameSw: "Midodoma (Mdogo / Mkubwa)", nameEn: "Midodoma Shade Tree (Small / Large)", price: "TSh 3,000 / 10,000", descSw: "Mche wa kivuli mdogo Tsh 3,000 na mkubwa Tsh 10,000.", descEn: "Small shade seedling TSh 3,000; large TSh 10,000." },
-  { cat: "kivuli", nameSw: "Mwavuli", nameEn: "Umbrella Tree (Mwavuli)", price: "TSh 3,000", descSw: "Mche mzuri wa kivuli aina ya mwavuli.", descEn: "Umbrella shade tree seedling." },
-  { cat: "kivuli", nameSw: "Miashoki (Mdogo / Mkubwa)", nameEn: "Ashoka Tree (Small / Large)", price: "TSh 3,000 / 10,000", descSw: "Mche wa miashoki mdogo Tsh 3,000 na mkubwa Tsh 10,000.", descEn: "Small Ashoka seedling TSh 3,000; large TSh 10,000." },
-  { cat: "kivuli", nameSw: "Mharadali (Mdogo / Mkubwa)", nameEn: "Mharadali Shade Tree (Small / Large)", price: "TSh 3,000 / 10,000", descSw: "Mche wa mharadali mdogo Tsh 3,000 na mkubwa Tsh 10,000.", descEn: "Small mharadali seedling TSh 3,000; large TSh 10,000." },
-  { cat: "kivuli", nameSw: "Kodia", nameEn: "Cordia (Kodia)", price: "TSh 10,000", descSw: "Mche wa kivuli na mapambo aina ya kodia.", descEn: "Cordia shade and ornamental tree seedling." },
+  { cat: "kivuli", icon: "🌳", img: "", unitPrice: 3000, nameSw: "Midodoma (Mdogo / Mkubwa)", nameEn: "Midodoma Shade Tree (Small / Large)", price: "TSh 3,000 / 10,000", descSw: "Mche wa kivuli mdogo Tsh 3,000 na mkubwa Tsh 10,000.", descEn: "Small shade seedling TSh 3,000; large TSh 10,000." },
+  { cat: "kivuli", icon: "🌳", img: "", unitPrice: 3000, nameSw: "Mwavuli", nameEn: "Umbrella Tree (Mwavuli)", price: "TSh 3,000", descSw: "Mche mzuri wa kivuli aina ya mwavuli.", descEn: "Umbrella shade tree seedling." },
+  { cat: "kivuli", icon: "🌳", img: "", unitPrice: 3000, nameSw: "Miashoki (Mdogo / Mkubwa)", nameEn: "Ashoka Tree (Small / Large)", price: "TSh 3,000 / 10,000", descSw: "Mche wa miashoki mdogo Tsh 3,000 na mkubwa Tsh 10,000.", descEn: "Small Ashoka seedling TSh 3,000; large TSh 10,000." },
+  { cat: "kivuli", icon: "🌳", img: "", unitPrice: 3000, nameSw: "Mharadali (Mdogo / Mkubwa)", nameEn: "Mharadali Shade Tree (Small / Large)", price: "TSh 3,000 / 10,000", descSw: "Mche wa mharadali mdogo Tsh 3,000 na mkubwa Tsh 10,000.", descEn: "Small mharadali seedling TSh 3,000; large TSh 10,000." },
+  { cat: "kivuli", icon: "🌳", img: "", unitPrice: 10000, nameSw: "Kodia", nameEn: "Cordia (Kodia)", price: "TSh 10,000", descSw: "Mche wa kivuli na mapambo aina ya kodia.", descEn: "Cordia shade and ornamental tree seedling." },
 
   // 7. MAUA
-  { cat: "maua", nameSw: "Royal Palm", nameEn: "Royal Palm", price: "TSh 15,000", descSw: "Mche wa pambo wa Royal Palm.", descEn: "Ornamental Royal Palm seedling." },
-  { cat: "maua", nameSw: "Madagascar Palm", nameEn: "Madagascar Palm", price: "TSh 15,000", descSw: "Mche wa pambo wa Madagascar Palm.", descEn: "Ornamental Madagascar Palm seedling." },
-  { cat: "maua", nameSw: "Bismarck Palm", nameEn: "Bismarck Palm", price: "TSh 60,000", descSw: "Mche adimu na wa kifahari wa Bismarck Palm.", descEn: "Premium ornamental Bismarck Palm." },
-  { cat: "maua", nameSw: "Golden Palm", nameEn: "Golden Palm", price: "TSh 15,000", descSw: "Mche wa pambo wa Golden Palm.", descEn: "Ornamental Golden Palm seedling." },
-  { cat: "maua", nameSw: "Tanga Palm", nameEn: "Tanga Palm", price: "TSh 15,000", descSw: "Mche wa pambo wa Tanga Palm.", descEn: "Ornamental Tanga Palm seedling." },
-  { cat: "maua", nameSw: "Finger Palm", nameEn: "Finger Palm", price: "TSh 15,000", descSw: "Mche wa pambo wa Finger Palm.", descEn: "Ornamental Finger Palm seedling." },
-  { cat: "maua", nameSw: "Alexandria Palm", nameEn: "Alexandria Palm", price: "TSh 15,000", descSw: "Mche wa pambo wa Alexandria Palm.", descEn: "Ornamental Alexandria Palm seedling." },
-  { cat: "maua", nameSw: "Sago / American Palm", nameEn: "Sago / American Palm", price: "TSh 30,000", descSw: "Mche wa pambo wa Sago / American Palm.", descEn: "Ornamental Sago / American Palm." },
-  { cat: "maua", nameSw: "Mussaenda", nameEn: "Mussaenda", price: "TSh 50,000", descSw: "Ua la kupendeza aina ya Mussaenda.", descEn: "Ornamental Mussaenda flowering shrub." },
-  { cat: "maua", nameSw: "Rose", nameEn: "Rose Flower", price: "TSh 10,000", descSw: "Mche wa ua la Rose.", descEn: "Ornamental Rose plant." },
-  { cat: "maua", nameSw: "Bougainvillea", nameEn: "Bougainvillea", price: "TSh 5,000", descSw: "Mche wa ua la Bougainvillea.", descEn: "Ornamental Bougainvillea plant." },
-  { cat: "maua", nameSw: "Jesus Flower", nameEn: "Crown of Thorns (Jesus Flower)", price: "TSh 10,000", descSw: "Mche wa ua la Jesus Flower.", descEn: "Ornamental Crown of Thorns plant." },
-  { cat: "maua", nameSw: "Poinsettia", nameEn: "Poinsettia", price: "TSh 10,000", descSw: "Mche wa ua la Poinsettia.", descEn: "Ornamental Poinsettia plant." },
-  { cat: "maua", nameSw: "Araucaria", nameEn: "Araucaria (Christmas Pine)", price: "TSh 15,000", descSw: "Mche wa pambo wa Araucaria.", descEn: "Ornamental Araucaria tree." },
-  { cat: "maua", nameSw: "Paris Xmas", nameEn: "Paris Xmas Tree", price: "TSh 20,000", descSw: "Mche wa pambo wa Paris Xmas.", descEn: "Ornamental Paris Xmas tree." },
-  { cat: "maua", nameSw: "Plumeria", nameEn: "Plumeria (Frangipani)", price: "TSh 20,000", descSw: "Mche wa ua la Plumeria.", descEn: "Ornamental Plumeria flowering tree." },
+  { cat: "maua", icon: "🌴", img: "", unitPrice: 15000, nameSw: "Royal Palm", nameEn: "Royal Palm", price: "TSh 15,000", descSw: "Mche wa pambo wa Royal Palm.", descEn: "Ornamental Royal Palm seedling." },
+  { cat: "maua", icon: "🌴", img: "", unitPrice: 15000, nameSw: "Madagascar Palm", nameEn: "Madagascar Palm", price: "TSh 15,000", descSw: "Mche wa pambo wa Madagascar Palm.", descEn: "Ornamental Madagascar Palm seedling." },
+  { cat: "maua", icon: "🌴", img: "", unitPrice: 60000, nameSw: "Bismarck Palm", nameEn: "Bismarck Palm", price: "TSh 60,000", descSw: "Mche adimu na wa kifahari wa Bismarck Palm.", descEn: "Premium ornamental Bismarck Palm." },
+  { cat: "maua", icon: "🌴", img: "", unitPrice: 15000, nameSw: "Golden Palm", nameEn: "Golden Palm", price: "TSh 15,000", descSw: "Mche wa pambo wa Golden Palm.", descEn: "Ornamental Golden Palm seedling." },
+  { cat: "maua", icon: "🌴", img: "", unitPrice: 15000, nameSw: "Tanga Palm", nameEn: "Tanga Palm", price: "TSh 15,000", descSw: "Mche wa pambo wa Tanga Palm.", descEn: "Ornamental Tanga Palm seedling." },
+  { cat: "maua", icon: "🌴", img: "", unitPrice: 15000, nameSw: "Finger Palm", nameEn: "Finger Palm", price: "TSh 15,000", descSw: "Mche wa pambo wa Finger Palm.", descEn: "Ornamental Finger Palm seedling." },
+  { cat: "maua", icon: "🌴", img: "", unitPrice: 15000, nameSw: "Alexandria Palm", nameEn: "Alexandria Palm", price: "TSh 15,000", descSw: "Mche wa pambo wa Alexandria Palm.", descEn: "Ornamental Alexandria Palm seedling." },
+  { cat: "maua", icon: "🌴", img: "", unitPrice: 30000, nameSw: "Sago / American Palm", nameEn: "Sago / American Palm", price: "TSh 30,000", descSw: "Mche wa pambo wa Sago / American Palm.", descEn: "Ornamental Sago / American Palm." },
+  { cat: "maua", icon: "🌺", img: "", unitPrice: 50000, nameSw: "Mussaenda", nameEn: "Mussaenda", price: "TSh 50,000", descSw: "Ua la kupendeza aina ya Mussaenda.", descEn: "Ornamental Mussaenda flowering shrub." },
+  { cat: "maua", icon: "🌹", img: "", unitPrice: 10000, nameSw: "Rose", nameEn: "Rose Flower", price: "TSh 10,000", descSw: "Mche wa ua la Rose.", descEn: "Ornamental Rose plant." },
+  { cat: "maua", icon: "🌸", img: "", unitPrice: 5000, nameSw: "Bougainvillea", nameEn: "Bougainvillea", price: "TSh 5,000", descSw: "Mche wa ua la Bougainvillea.", descEn: "Ornamental Bougainvillea plant." },
+  { cat: "maua", icon: "🌺", img: "", unitPrice: 10000, nameSw: "Jesus Flower", nameEn: "Crown of Thorns (Jesus Flower)", price: "TSh 10,000", descSw: "Mche wa ua la Jesus Flower.", descEn: "Ornamental Crown of Thorns plant." },
+  { cat: "maua", icon: "🌺", img: "", unitPrice: 10000, nameSw: "Poinsettia", nameEn: "Poinsettia", price: "TSh 10,000", descSw: "Mche wa ua la Poinsettia.", descEn: "Ornamental Poinsettia plant." },
+  { cat: "maua", icon: "🎄", img: "", unitPrice: 15000, nameSw: "Araucaria", nameEn: "Araucaria (Christmas Pine)", price: "TSh 15,000", descSw: "Mche wa pambo wa Araucaria.", descEn: "Ornamental Araucaria tree." },
+  { cat: "maua", icon: "🎄", img: "", unitPrice: 20000, nameSw: "Paris Xmas", nameEn: "Paris Xmas Tree", price: "TSh 20,000", descSw: "Mche wa pambo wa Paris Xmas.", descEn: "Ornamental Paris Xmas tree." },
+  { cat: "maua", icon: "🌼", img: "", unitPrice: 20000, nameSw: "Plumeria", nameEn: "Plumeria (Frangipani)", price: "TSh 20,000", descSw: "Mche wa ua la Plumeria.", descEn: "Ornamental Plumeria flowering tree." },
 
-  // KADI ZA JUMLA ZA MWANZO
-  { cat: "matunda", nameSw: "Matunda (Oda Maalum)", nameEn: "Fruits (Custom Order)", price: "Kwa Makubaliano / Oda", descSw: "Aina mbalimbali za matunda na miche inayotoa matunda kwa mashamba na nyumbani.", descEn: "Selected fruit varieties and fruiting stock for farms and homes." },
-  { cat: "matunda", nameSw: "Miche Mingine", nameEn: "Other Seedlings", price: "Kwa Makubaliano / Oda", descSw: "Miche ya ziada ya matunda, kivuli, au mazao mengine inayopatikana kwa oda.", descEn: "Additional fruit, shade, or crop seedlings available on request." }
+  // KADI ZA JUMLA
+  { cat: "matunda", icon: "🧺", img: "", unitPrice: 0, nameSw: "Matunda (Oda Maalum)", nameEn: "Fruits (Custom Order)", price: "Kwa Makubaliano / Oda", descSw: "Aina mbalimbali za matunda na miche inayotoa matunda kwa mashamba na nyumbani.", descEn: "Selected fruit varieties and fruiting stock for farms and homes." },
+  { cat: "matunda", icon: "🌱", img: "", unitPrice: 0, nameSw: "Miche Mingine", nameEn: "Other Seedlings", price: "Kwa Makubaliano / Oda", descSw: "Miche ya ziada ya matunda, kivuli, au mazao mengine inayopatikana kwa oda.", descEn: "Additional fruit, shade, or crop seedlings available on request." }
 ];
 
 const catLabels = {
@@ -704,6 +821,13 @@ const uiText = {
     plansTitle: "Punguzo Oda Kubwa",
     plansText: "Ukihitaji miche zaidi ya 1,000 unapata punguzo maalum la bei. Tunapatikana SUA na Boma Road, Morogoro Mjini.",
     productsHeading: "Orodha ya Miche Iliyopo",
+    photoSoon: "Picha ya Mche",
+    qtyLabel: "Idadi ya Miche:",
+    totalPrefix: "Jumla:",
+    customQuote: "Bei ya makubaliano",
+    shipReadyNote: "✓ Tayari kusafirishwa mikoani (15+)",
+    bulkDiscountNote: "★ Unastahili punguzo la oda kubwa (1,000+)",
+    minShipHint: "Usafirishaji mikoani ni kuanzia miche 15+",
     orderBtn: "Agiza WhatsApp",
     servicesHeading: "Huduma Zetu",
     sExtTitle: "Ushauri na Ugani wa Kilimo",
@@ -748,6 +872,13 @@ const uiText = {
     plansTitle: "Bulk Order Discounts",
     plansText: "Orders above 1,000 seedlings qualify for a special discounted rate. Located at SUA and Boma Road, Morogoro Town.",
     productsHeading: "Available Seedlings Catalog",
+    photoSoon: "Seedling Photo",
+    qtyLabel: "Seedling Quantity:",
+    totalPrefix: "Total:",
+    customQuote: "Custom quote",
+    shipReadyNote: "✓ Eligible for nationwide delivery (15+)",
+    bulkDiscountNote: "★ Eligible for bulk discount (1,000+)",
+    minShipHint: "Nationwide delivery starts at 15+ seedlings",
     orderBtn: "Order on WhatsApp",
     servicesHeading: "Our Services",
     sExtTitle: "Agricultural Extension & Advice",
@@ -768,15 +899,76 @@ const uiText = {
   }
 };
 
+function formatTsh(num) {
+  return "TSh " + num.toLocaleString("en-US");
+}
+
+function buildWaLink(idx, qty) {
+  const item = catalog[idx];
+  const name = currentLang === "sw" ? item.nameSw : item.nameEn;
+  const totalStr = item.unitPrice > 0 ? formatTsh(item.unitPrice * qty) : (currentLang === "sw" ? "Kwa Makubaliano" : "Custom Quote");
+  const msg = currentLang === "sw"
+    ? `Habari GreenGrow Nursery, nahitaji kuagiza ${name} — Idadi: miche ${qty} (Jumla: ${totalStr}).`
+    : `Hello GreenGrow Nursery, I want to order ${name} — Quantity: ${qty} seedlings (Total: ${totalStr}).`;
+  return `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`;
+}
+
+function updateCardOrder(idx, newQty) {
+  const qty = Math.max(1, parseInt(newQty, 10) || 1);
+  const inputEl = document.getElementById(`qty-${idx}`);
+  const totalEl = document.getElementById(`total-${idx}`);
+  const noteEl = document.getElementById(`note-${idx}`);
+  const btnEl = document.getElementById(`btn-${idx}`);
+  const t = uiText[currentLang];
+  const item = catalog[idx];
+
+  if (inputEl) inputEl.value = qty;
+
+  if (totalEl) {
+    if (item.unitPrice > 0) {
+      totalEl.textContent = `${t.totalPrefix} ${formatTsh(item.unitPrice * qty)}`;
+    } else {
+      totalEl.textContent = `${t.totalPrefix} ${t.customQuote}`;
+    }
+  }
+
+  if (noteEl) {
+    if (qty >= 1000) {
+      noteEl.textContent = t.bulkDiscountNote;
+      noteEl.style.color = "#15803d";
+    } else if (qty >= 15) {
+      noteEl.textContent = t.shipReadyNote;
+      noteEl.style.color = "#166534";
+    } else {
+      noteEl.textContent = t.minShipHint;
+      noteEl.style.color = "#b45309";
+    }
+  }
+
+  if (btnEl) {
+    btnEl.href = buildWaLink(idx, qty);
+  }
+}
+
+function changeQty(idx, delta) {
+  const inputEl = document.getElementById(`qty-${idx}`);
+  const current = parseInt(inputEl.value, 10) || 15;
+  updateCardOrder(idx, current + delta);
+}
+
+function setQty(idx, val) {
+  updateCardOrder(idx, val);
+}
+
 function renderProducts() {
   const grid = document.getElementById("productGrid");
   const query = document.getElementById("searchInput").value.toLowerCase().trim();
   const labels = catLabels[currentLang];
-  const orderText = uiText[currentLang].orderBtn;
+  const t = uiText[currentLang];
 
   grid.innerHTML = "";
 
-  catalog.forEach(item => {
+  catalog.forEach((item, idx) => {
     const name = currentLang === "sw" ? item.nameSw : item.nameEn;
     const desc = currentLang === "sw" ? item.descSw : item.descEn;
     const catBadge = labels[item.cat];
@@ -786,21 +978,43 @@ function renderProducts() {
     const matchesQuery = !query || searchableContent.includes(query);
 
     if (matchesCat && matchesQuery) {
-      const msg = currentLang === "sw"
-        ? `Habari GreenGrow Nursery, nahitaji kuagiza ${item.nameSw} (${item.price}).`
-        : `Hello GreenGrow Nursery, I want to order ${item.nameEn} (${item.price}).`;
+      const defaultQty = 15;
+      const initialTotal = item.unitPrice > 0
+        ? `${t.totalPrefix} ${formatTsh(item.unitPrice * defaultQty)}`
+        : `${t.totalPrefix} ${t.customQuote}`;
+
+      const imageHtml = item.img
+        ? `<img src="${item.img}" alt="${name}" loading="lazy">`
+        : `<span class="seedling-placeholder-icon">${item.icon || "🌱"}</span><span class="seedling-placeholder-label">${t.photoSoon}</span>`;
 
       const card = document.createElement("div");
       card.className = "card";
       card.innerHTML = `
         <div>
+          <div class="seedling-img-box">${imageHtml}</div>
           <span class="badge">${catBadge}</span>
           <h3>${name}</h3>
           <p>${desc}</p>
         </div>
         <div>
           <div class="price">${item.price}</div>
-          <a class="btn" href="https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}" target="_blank">${orderText}</a>
+          <div class="qty-box">
+            <label class="qty-label" for="qty-${idx}">${t.qtyLabel}</label>
+            <div class="qty-controls">
+              <button type="button" class="qty-step-btn" onclick="changeQty(${idx}, -1)" aria-label="Decrease">−</button>
+              <input type="number" id="qty-${idx}" class="qty-input" min="1" value="${defaultQty}" oninput="updateCardOrder(${idx}, this.value)">
+              <button type="button" class="qty-step-btn" onclick="changeQty(${idx}, 1)" aria-label="Increase">+</button>
+            </div>
+            <div class="qty-presets">
+              <button type="button" class="preset-pill" onclick="setQty(${idx}, 15)">15</button>
+              <button type="button" class="preset-pill" onclick="setQty(${idx}, 50)">50</button>
+              <button type="button" class="preset-pill" onclick="setQty(${idx}, 100)">100</button>
+              <button type="button" class="preset-pill" onclick="setQty(${idx}, 1000)">1000+</button>
+            </div>
+            <div class="total-line" id="total-${idx}">${initialTotal}</div>
+            <div class="bulk-note" id="note-${idx}" style="color:#166534;">${t.shipReadyNote}</div>
+          </div>
+          <a class="btn" id="btn-${idx}" href="${buildWaLink(idx, defaultQty)}" target="_blank">${t.orderBtn}</a>
         </div>
       `;
       grid.appendChild(card);
@@ -902,7 +1116,7 @@ function toggleMenu() {
   var drawer = document.getElementById("searchDrawer");
   var backdrop = document.getElementById("menuBackdrop");
   drawer.classList.remove("open");
-  var willOpen = !menu.classList.toggle("open") ? false : true;
+  var willOpen = menu.classList.toggle("open");
   backdrop.classList.toggle("open", willOpen);
   updateMenuIcon(willOpen);
 }
