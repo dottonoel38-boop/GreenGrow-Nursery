@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title id="pageTitle">GreenGrow Nursery | Miche Bora na Kilimo Biashara</title>
+<title id="pageTitle">GreenGrow Nursery | Miche Bora ya Kisasa - SUA Morogoro</title>
 <style>
 * { box-sizing: border-box; scroll-behavior: smooth; }
 body {
@@ -15,11 +15,11 @@ body {
 header {
   background: #14532d;
   color: white;
-  padding: 18px 16px;
+  padding: 20px 16px;
   text-align: center;
 }
 header h1 { margin: 0; font-size: 26px; }
-header p { margin: 4px 0 0 0; font-size: 14px; }
+header p { margin: 5px 0 0 0; font-size: 14px; }
 
 .top-bar {
   background: #ffffff;
@@ -35,7 +35,7 @@ header p { margin: 4px 0 0 0; font-size: 14px; }
 .brand-name {
   font-weight: bold;
   color: #14532d;
-  font-size: 15px;
+  font-size: 16px;
   text-decoration: none;
 }
 .top-controls {
@@ -130,22 +130,37 @@ header p { margin: 4px 0 0 0; font-size: 14px; }
 }
 
 .hero {
-  padding: 40px 20px;
+  padding: 36px 20px;
   background: #dcfce7;
 }
 .hero-header {
   text-align: center;
-  max-width: 850px;
-  margin: 0 auto 28px auto;
+  max-width: 900px;
+  margin: 0 auto 24px auto;
 }
 .hero-header h2 {
-  font-size: 28px;
+  font-size: 26px;
   color: #14532d;
   margin-bottom: 10px;
 }
 .hero-header p {
   line-height: 1.7;
   font-size: 16px;
+}
+.promo-banner {
+  background: #14532d;
+  color: #ffffff;
+  padding: 16px 20px;
+  border-radius: 12px;
+  max-width: 1100px;
+  margin: 0 auto 24px auto;
+  text-align: center;
+  line-height: 1.6;
+  font-size: 15px;
+  box-shadow: 0 3px 10px #00000018;
+}
+.promo-banner strong {
+  color: #bbf7d0;
 }
 .info-grid {
   display: grid;
@@ -173,49 +188,90 @@ header p { margin: 4px 0 0 0; font-size: 14px; }
   display: inline-block;
   background: #15803d;
   color: white;
-  padding: 11px 20px;
+  padding: 10px 18px;
   border-radius: 7px;
   text-decoration: none;
   margin-top: 10px;
   font-weight: bold;
+  font-size: 14px;
 }
 .btn:hover {
   background: #14532d;
 }
 section {
   padding: 32px 18px;
-  max-width: 1150px;
+  max-width: 1200px;
   margin: 0 auto;
 }
 h2 {
   text-align: center;
   color: #14532d;
-  margin-bottom: 20px;
+  margin-bottom: 14px;
+}
+.cat-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.cat-btn {
+  background: #ffffff;
+  color: #14532d;
+  border: 1px solid #cbd5e1;
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.cat-btn.active, .cat-btn:hover {
+  background: #14532d;
+  color: #ffffff;
+  border-color: #14532d;
 }
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
 }
 .card {
   background: white;
-  padding: 20px;
+  padding: 18px;
   border-radius: 12px;
   text-align: center;
   box-shadow: 0 2px 9px #00000012;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.card .badge {
+  display: inline-block;
+  background: #dcfce7;
+  color: #166534;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 3px 9px;
+  border-radius: 12px;
+  margin-bottom: 8px;
+  align-self: center;
 }
 .card h3 {
   color: #166534;
-  margin-top: 0;
+  margin: 0 0 8px 0;
+  font-size: 17px;
 }
 .card .price {
-  font-size: 19px;
+  font-size: 17px;
   font-weight: bold;
   color: #14532d;
-  margin: 10px 0 4px 0;
+  margin: 8px 0 4px 0;
 }
 .card p {
-  line-height: 1.6;
+  line-height: 1.5;
+  font-size: 14px;
+  margin: 0 0 8px 0;
 }
 .contact-box {
   background: white;
@@ -224,34 +280,43 @@ h2 {
   text-align: center;
   box-shadow: 0 2px 9px #00000012;
   display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.location-text {
+  font-size: 16px;
+  font-weight: bold;
+  color: #14532d;
+  margin: 0;
+}
+.contact-buttons {
+  display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 14px;
+  gap: 12px;
 }
 .contact-btn {
   display: inline-block;
   color: white;
-  padding: 14px 24px;
+  padding: 13px 22px;
   border-radius: 30px;
   text-decoration: none;
   font-weight: bold;
-  font-size: 15px;
+  font-size: 14px;
 }
-.wa-btn {
-  background: #25D366;
-}
-.sms-btn {
-  background: #0284c7;
-}
-.email-btn {
-  background: #14532d;
-}
+.wa-btn { background: #25D366; }
+.call-btn { background: #15803d; }
+.sms-btn { background: #0284c7; }
+.email-btn { background: #14532d; }
+
 footer {
   background: #14532d;
   color: white;
   text-align: center;
-  padding: 24px;
+  padding: 24px 16px;
   margin-top: 24px;
+  line-height: 1.6;
 }
 </style>
 </head>
@@ -259,7 +324,7 @@ footer {
 
 <header>
 <h1>GreenGrow Nursery</h1>
-<p id="tagline">Tunakuza Leo, Tunakijanisha Kesho</p>
+<p id="tagline">Miche Bora ya Kisasa Iliyoandaliwa na Wataalamu Kutoka Chuo Kikuu cha Kilimo SUA Morogoro</p>
 </header>
 
 <div class="top-bar">
@@ -290,12 +355,12 @@ footer {
 </div>
 
 <div class="search-drawer" id="searchDrawer">
-  <input type="text" id="searchInput" placeholder="Tafuta bidhaa au huduma..." onkeyup="filterItems()">
+  <input type="text" id="searchInput" placeholder="Tafuta mche, matunda, viungo, maua au huduma..." onkeyup="filterItems()">
 </div>
 
 <nav class="nav-menu" id="navMenu">
   <a href="#home" id="navHome" onclick="closeMenu()">Mwanzo</a>
-  <a href="#products" id="navProducts" onclick="closeMenu()">Bidhaa</a>
+  <a href="#products" id="navProducts" onclick="closeMenu()">Miche & Bidhaa</a>
   <a href="#services" id="navServices" onclick="closeMenu()">Huduma</a>
   <a href="#contact" id="navContact" onclick="closeMenu()">Mawasiliano</a>
 </nav>
@@ -303,316 +368,402 @@ footer {
 <div class="hero" id="home">
   <div class="hero-header">
     <h2 id="heroTitle">Karibu GreenGrow Nursery</h2>
-    <p id="heroSubtitle">Tunatoa miche bora yenye afya na suluhisho za kilimo cha kisasa kwa wakulima, bustani, na maeneo ya kijani.</p>
-    <a class="btn" href="#products" id="heroCta">Tazama Bidhaa</a>
+    <p id="heroSubtitle">Unapata miche ya kisasa inayozaa kuanzia miezi, mwaka, miaka miwili hadi mitatu. Miche hii imeandaliwa kitaalamu kutoka Chuo Kikuu cha Kilimo SUA, Morogoro.</p>
+    <a class="btn" href="#products" id="heroCta">Tazama Miche Yote</a>
+  </div>
+
+  <div class="promo-banner" id="promoBanner">
+    <strong>USAFIRISHAJI & PUNGUZO MAALUM:</strong> Tunakutumia kuanzia <strong>miche 15</strong> popote Tanzania (nauli ni juu ya mteja). Pia tunapokea oda za makampuni, taasisi, mashirika au watu binafsi wanaofanya miradi mikubwa ya kilimo cha matunda — ukihitaji <strong>miche zaidi ya 1,000</strong> tuna ofa ya <strong>punguzo maalum</strong> kwa ajili yako!
   </div>
 
   <div class="info-grid">
     <div class="info-card">
-      <h3 id="aimsTitle">Malengo Yetu</h3>
-      <p id="aimsText">Kutoa miche ya uhakika, kuongeza uzalishaji wa matunda na mazao, na kukuza mazingira endelevu ya kijani.</p>
+      <h3 id="aimsTitle">Ubora wa SUA Morogoro</h3>
+      <p id="aimsText">Miche yote imeandaliwa na wataalamu kutoka Chuo Kikuu cha Kilimo SUA Morogoro ili kuzaa mapema na kutoa mavuno mengi.</p>
     </div>
     <div class="info-card">
-      <h3 id="funcTitle">Majukumu Yetu</h3>
-      <p id="funcText">Kuzalisha miche bora, kushauri wakulima juu ya upandaji na utunzaji, na kusaidia mashamba na bustani.</p>
+      <h3 id="funcTitle">Usafirishaji Mikoani</h3>
+      <p id="funcText">Tunatuma miche kuanzia miche 15 kwenda mkoa wowote Tanzania kwa usalama na uaminifu (nauli ni juu ya mteja).</p>
     </div>
     <div class="info-card">
-      <h3 id="foundTitle">Misingi Yetu</h3>
-      <p id="foundText">Tumejikita katika mbinu bora za kilimo, uchaguzi wa mbegu zenye afya, uaminifu kwa wakulima, na matokeo ya muda mrefu.</p>
+      <h3 id="foundTitle">Miradi Mikubwa & Taasisi</h3>
+      <p id="foundText">Tunahudumia wakulima binafsi, makampuni, mashirika, na taasisi zenye miradi mikubwa ya kilimo cha matunda na miti.</p>
     </div>
     <div class="info-card">
-      <h3 id="plansTitle">Mipango Mikubwa</h3>
-      <p id="plansText">Kupanua vitalu mama, kuongeza uzalishaji wa miche, kuanzisha mifumo ya kisasa ya vitalu nyumba, na kuwawezesha wakulima wengi zaidi.</p>
+      <h3 id="plansTitle">Punguzo Oda Kubwa</h3>
+      <p id="plansText">Ukihitaji miche zaidi ya 1,000 unapata punguzo maalum la bei. Tunapatikana SUA na Boma Road, Morogoro Mjini.</p>
     </div>
   </div>
 </div>
 
 <section id="products">
-<h2 id="productsHeading">Bidhaa Zetu</h2>
-<div class="grid">
+<h2 id="productsHeading">Orodha ya Miche Iliyopo</h2>
 
-  <div class="card searchable">
-    <h3 id="pMangoTitle">Mche wa Embe</h3>
-    <p id="pMangoDesc">Miche bora ya embe iliyochaguliwa kwa ukuaji mzuri na uzalishaji wa matunda mengi.</p>
-    <div class="price">TSh 2,500</div>
-    <a class="btn order-btn" id="pMangoBtn" href="#">Agiza WhatsApp</a>
-  </div>
-
-  <div class="card searchable">
-    <h3 id="pAvocadoTitle">Mche wa Parachichi</h3>
-    <p id="pAvocadoDesc">Miche yenye afya ya parachichi iliyochaguliwa kwa uanzishaji imara wa shamba.</p>
-    <div class="price">TSh 2,500</div>
-    <a class="btn order-btn" id="pAvocadoBtn" href="#">Agiza WhatsApp</a>
-  </div>
-
-  <div class="card searchable">
-    <h3 id="pGuavaTitle">Mche wa Pera</h3>
-    <p id="pGuavaDesc">Miche yenye afya ya mapera inayofaa kwa mashamba ya kibiashara na bustani za nyumbani.</p>
-    <div class="price">TSh 2,500</div>
-    <a class="btn order-btn" id="pGuavaBtn" href="#">Agiza WhatsApp</a>
-  </div>
-
-  <div class="card searchable">
-    <h3 id="pAppleSmallTitle">Mche wa Apple (Mche Mdogo)</h3>
-    <p id="pAppleSmallDesc">Mche mdogo wa apple wenye afya njema, bora kwa upandaji wa awali shambani au bustanini.</p>
-    <div class="price">TSh 2,500</div>
-    <a class="btn order-btn" id="pAppleSmallBtn" href="#">Agiza WhatsApp</a>
-  </div>
-
-  <div class="card searchable">
-    <h3 id="pOrangeTitle">Mche wa Chungwa</h3>
-    <p id="pOrangeDesc">Miche ya machungwa iliyotunzwa vizuri kwa kilimo cha uhakika cha matunda jamii ya michungwa.</p>
-    <div class="price">TSh 3,000</div>
-    <a class="btn order-btn" id="pOrangeBtn" href="#">Agiza WhatsApp</a>
-  </div>
-
-  <div class="card searchable">
-    <h3 id="pBananaTitle">Mche wa Mgomba</h3>
-    <p id="pBananaDesc">Miche na machipukizi ya migomba yenye nguvu na isiyo na magonjwa kwa mavuno mengi.</p>
-    <div class="price">TSh 5,000</div>
-    <a class="btn order-btn" id="pBananaBtn" href="#">Agiza WhatsApp</a>
-  </div>
-
-  <div class="card searchable">
-    <h3 id="pLoquatTitle">Mche wa Loquat</h3>
-    <p id="pLoquatDesc">Miche bora ya loquat kwa wakulima wanaopenda kuongeza aina mbalimbali za matunda shambani.</p>
-    <div class="price">TSh 10,000</div>
-    <a class="btn order-btn" id="pLoquatBtn" href="#">Agiza WhatsApp</a>
-  </div>
-
-  <div class="card searchable">
-    <h3 id="pDragonTitle">Dragon Fruit</h3>
-    <p id="pDragonDesc">Vipandikizi vya dragon fruit vyenye mizizi imara tayari kwa kukua haraka na kuzaa matunda.</p>
-    <div class="price">TSh 10,000</div>
-    <a class="btn order-btn" id="pDragonBtn" href="#">Agiza WhatsApp</a>
-  </div>
-
-  <div class="card searchable">
-    <h3 id="pAnnaAppleTitle">Apple Aina ya Anna (Mche Mkubwa)</h3>
-    <p id="pAnnaAppleDesc">Mche mkubwa wa apple aina ya Anna wenye nguvu kwa ukuaji wa haraka na uzalishaji mzuri.</p>
-    <div class="price">TSh 10,000</div>
-    <a class="btn order-btn" id="pAnnaAppleBtn" href="#">Agiza WhatsApp</a>
-  </div>
-
-  <div class="card searchable">
-    <h3 id="pFruitsTitle">Matunda</h3>
-    <p id="pFruitsDesc">Aina mbalimbali za matunda na miche inayotoa matunda kwa ajili ya mashamba na nyumbani.</p>
-    <a class="btn order-btn" id="pFruitsBtn" href="#">Agiza WhatsApp</a>
-  </div>
-
-  <div class="card searchable">
-    <h3 id="pOtherTitle">Miche Mingine</h3>
-    <p id="pOtherDesc">Miche ya ziada ya matunda, miti ya kivuli, na mazao mbalimbali inapatikana kwa oda.</p>
-    <a class="btn order-btn" id="pOtherBtn" href="#">Agiza WhatsApp</a>
-  </div>
-
+<div class="cat-tabs" id="catTabs">
+  <button type="button" class="cat-btn active" data-cat="all" onclick="setCategory('all', this)">Zote</button>
+  <button type="button" class="cat-btn" data-cat="miembe" onclick="setCategory('miembe', this)">1. Miembe</button>
+  <button type="button" class="cat-btn" data-cat="matunda" onclick="setCategory('matunda', this)">2. Matunda Mengine</button>
+  <button type="button" class="cat-btn" data-cat="migomba" onclick="setCategory('migomba', this)">3. Migomba</button>
+  <button type="button" class="cat-btn" data-cat="viungo" onclick="setCategory('viungo', this)">4. Viungo</button>
+  <button type="button" class="cat-btn" data-cat="mbao" onclick="setCategory('mbao', this)">5. Mbao</button>
+  <button type="button" class="cat-btn" data-cat="kivuli" onclick="setCategory('kivuli', this)">6. Kivuli</button>
+  <button type="button" class="cat-btn" data-cat="maua" onclick="setCategory('maua', this)">7. Maua</button>
 </div>
+
+<div class="grid" id="productGrid"></div>
 </section>
 
 <section id="services">
 <h2 id="servicesHeading">Huduma Zetu</h2>
 <div class="grid">
 
-  <div class="card searchable">
+  <div class="card searchable-service">
     <h3 id="sExtTitle">Ushauri na Ugani wa Kilimo</h3>
-    <p id="sExtDesc">Mwongozo wa kitaalamu na ushauri wa shambani kwa wakulima na wazalishaji.</p>
+    <p id="sExtDesc">Mwongozo wa kitaalamu na ushauri wa shambani kutoka wataalamu wa kilimo kwa wakulima na wazalishaji.</p>
   </div>
 
-  <div class="card searchable">
+  <div class="card searchable-service">
     <h3 id="sLandTitle">Ubunifu wa Mandhari (Landscaping)</h3>
-    <p id="sLandDesc">Mpangilio na ubunifu wa bustani na maeneo ya kijani kwa makazi, ofisi, na taasisi.</p>
+    <p id="sLandDesc">Mpangilio na ubunifu wa bustani, maua, na miti ya kivuli kwa makazi, ofisi, na taasisi.</p>
   </div>
 
-  <div class="card searchable">
-    <h3 id="sSeedTitle">Huduma ya Miche</h3>
-    <p id="sSeedDesc">Usambazaji na utunzaji wa miche yenye afya kulingana na mahitaji yako ya upandaji.</p>
+  <div class="card searchable-service">
+    <h3 id="sSeedTitle">Usambazaji wa Miche (Oda Ndogo & Kubwa)</h3>
+    <p id="sSeedDesc">Tunatuma miche kuanzia 15 popote Tanzania na kutoa punguzo maalum kwa oda za miche 1,000+.</p>
   </div>
 
-  <div class="card searchable">
+  <div class="card searchable-service">
     <h3 id="sGreenTitle">Ujenzi wa Vitalu Nyumba (Greenhouse)</h3>
     <p id="sGreenDesc">Ufungaji na mwongozo wa mifumo ya kilimo cha ndani ya kitalu nyumba na vitalu vya miche.</p>
   </div>
 
-  <div class="card searchable">
+  <div class="card searchable-service">
     <h3 id="sFertTitle">Uwekaji wa Mbolea</h3>
-    <p id="sFertDesc">Ulishaji sahihi wa virutubisho na matumizi ya mbolea kwa ukuaji imara wa mazao.</p>
+    <p id="sFertDesc">Ulishaji sahihi wa virutubisho na matumizi ya mbolea kwa ukuaji imara na matunda mengi.</p>
   </div>
 
 </div>
 </section>
 
 <section id="contact">
-<h2 id="contactHeading">Mawasiliano</h2>
+<h2 id="contactHeading">Mawasiliano & Mahali Tulipo</h2>
 <div class="contact-box">
-  <a class="contact-btn wa-btn" href="https://wa.me/255719284702" target="_blank">WhatsApp: 0719 284 702</a>
-  <a class="contact-btn sms-btn" id="smsBtn" href="sms:+255711862916">SMS: 0711 862 916</a>
-  <a class="contact-btn email-btn" id="emailBtn" href="mailto:dottonoel38@gmail.com">Barua Pepe: dottonoel38@gmail.com</a>
+  <p class="location-text" id="locationText">📍 Tunapatikana: SUA na Boma Road, Morogoro Mjini | Simu: 0719 284 702</p>
+  <div class="contact-buttons">
+    <a class="contact-btn wa-btn" href="https://wa.me/255719284702" target="_blank">WhatsApp: 0719 284 702</a>
+    <a class="contact-btn call-btn" id="callBtn" href="tel:+255719284702">Piga Simu: 0719 284 702</a>
+    <a class="contact-btn sms-btn" href="sms:+255711862916">SMS: 0711 862 916</a>
+    <a class="contact-btn email-btn" id="emailBtn" href="mailto:dottonoel38@gmail.com">Barua Pepe: dottonoel38@gmail.com</a>
+  </div>
 </div>
 </section>
 
 <footer>
-<p>© 2026 GreenGrow Nursery</p>
+<p>© 2026 GreenGrow Nursery | SUA & Boma Road, Morogoro Mjini</p>
 <p id="footerTagline">Tunakuza Leo, Tunakijanisha Kesho</p>
 </footer>
 
 <script>
-const translations = {
+const waPhone = "255719284702";
+let currentLang = "sw";
+let activeCategory = "all";
+
+const catalog = [
+  // 1. MIEMBE
+  { cat: "miembe", nameSw: "Embe: Red Indian", nameEn: "Mango: Red Indian", price: "TSh 2,500", descSw: "Mche wa kisasa wa embe unaozaa mapema.", descEn: "Modern grafted mango seedling for early fruiting." },
+  { cat: "miembe", nameSw: "Embe: Tommy Atkins", nameEn: "Mango: Tommy Atkins", price: "TSh 2,500", descSw: "Mche wa kisasa wa embe unaozaa mapema.", descEn: "Modern grafted mango seedling for early fruiting." },
+  { cat: "miembe", nameSw: "Embe: Tanga", nameEn: "Mango: Tanga", price: "TSh 2,500", descSw: "Mche wa kisasa wa embe unaozaa mapema.", descEn: "Modern grafted mango seedling for early fruiting." },
+  { cat: "miembe", nameSw: "Embe: Palmer", nameEn: "Mango: Palmer", price: "TSh 2,500", descSw: "Mche wa kisasa wa embe unaozaa mapema.", descEn: "Modern grafted mango seedling for early fruiting." },
+  { cat: "miembe", nameSw: "Embe: Boribo", nameEn: "Mango: Boribo", price: "TSh 2,500", descSw: "Mche wa kisasa wa embe unaozaa mapema.", descEn: "Modern grafted mango seedling for early fruiting." },
+  { cat: "miembe", nameSw: "Embe: Apple Mango", nameEn: "Mango: Apple Mango", price: "TSh 2,500", descSw: "Mche wa kisasa wa embe unaozaa mapema.", descEn: "Modern grafted mango seedling for early fruiting." },
+  { cat: "miembe", nameSw: "Embe: Dodo", nameEn: "Mango: Dodo", price: "TSh 2,500", descSw: "Mche wa kisasa wa embe unaozaa mapema.", descEn: "Modern grafted mango seedling for early fruiting." },
+  { cat: "miembe", nameSw: "Embe: Kent", nameEn: "Mango: Kent", price: "TSh 2,500", descSw: "Mche wa kisasa wa embe unaozaa mapema.", descEn: "Modern grafted mango seedling for early fruiting." },
+  { cat: "miembe", nameSw: "Embe: Keith", nameEn: "Mango: Keith", price: "TSh 2,500", descSw: "Mche wa kisasa wa embe unaozaa mapema.", descEn: "Modern grafted mango seedling for early fruiting." },
+  { cat: "miembe", nameSw: "Embe: Alphonso", nameEn: "Mango: Alphonso", price: "TSh 2,500", descSw: "Mche wa kisasa wa embe unaozaa mapema.", descEn: "Modern grafted mango seedling for early fruiting." },
+  { cat: "miembe", nameSw: "Mche Mkubwa wa Embe (Mwaka 1 Kitaluni)", nameEn: "Large Mango Seedling (1 Year in Nursery)", price: "TSh 10,000", descSw: "Umekaa kitaluni takribani mwaka 1; mkulima akipanda anaanza kuvuna ndani ya mwaka 1 hadi 1.5.", descEn: "Grown in nursery for ~1 year; starts fruiting within 1 to 1.5 years after planting." },
+
+  // 2. MATUNDA MENGINE (OTHERS)
+  { cat: "matunda", nameSw: "Chenza", nameEn: "Tangerine (Chenza)", price: "TSh 2,500", descSw: "Mche bora wa chenza wa kisasa.", descEn: "Quality modern tangerine seedling." },
+  { cat: "matunda", nameSw: "Ndimu", nameEn: "Lime (Ndimu)", price: "TSh 2,500", descSw: "Mche bora wa ndimu wa kisasa.", descEn: "Quality modern lime seedling." },
+  { cat: "matunda", nameSw: "Limao", nameEn: "Lemon (Limao)", price: "TSh 2,500", descSw: "Mche bora wa limao wa kisasa.", descEn: "Quality modern lemon seedling." },
+  { cat: "matunda", nameSw: "Chungwa", nameEn: "Orange", price: "TSh 2,500", descSw: "Mche bora wa chungwa wa kisasa.", descEn: "Quality modern orange seedling." },
+  { cat: "matunda", nameSw: "Strawberry", nameEn: "Strawberry", price: "TSh 3,000", descSw: "Mche wa strawberry wenye afya njema.", descEn: "Healthy strawberry seedling." },
+  { cat: "matunda", nameSw: "Pera za Kisasa", nameEn: "Improved Guava", price: "TSh 2,500", descSw: "Mche wa pera la kisasa linalozaa mapema.", descEn: "Early-fruiting improved guava seedling." },
+  { cat: "matunda", nameSw: "Komamanga", nameEn: "Pomegranate", price: "TSh 2,500", descSw: "Mche bora wa komamanga.", descEn: "Quality pomegranate seedling." },
+  { cat: "matunda", nameSw: "Passion", nameEn: "Passion Fruit", price: "TSh 2,000", descSw: "Mche wa passion wenye uzalishaji mzuri.", descEn: "High-yielding passion fruit seedling." },
+  { cat: "matunda", nameSw: "Giant Passion", nameEn: "Giant Passion Fruit", price: "TSh 2,500", descSw: "Mche wa giant passion yenye matunda makubwa.", descEn: "Large-fruited giant passion seedling." },
+  { cat: "matunda", nameSw: "Stafeli", nameEn: "Soursop (Stafeli)", price: "TSh 2,500", descSw: "Mche bora wa stafeli.", descEn: "Quality soursop seedling." },
+  { cat: "matunda", nameSw: "Topetope", nameEn: "Custard Apple (Topetope)", price: "TSh 2,500", descSw: "Mche bora wa topetope.", descEn: "Quality custard apple seedling." },
+  { cat: "matunda", nameSw: "Fenesi", nameEn: "Jackfruit (Fenesi)", price: "TSh 2,500", descSw: "Mche bora wa fenesi wa kisasa.", descEn: "Quality modern jackfruit seedling." },
+  { cat: "matunda", nameSw: "Pomelo", nameEn: "Pomelo", price: "TSh 3,000", descSw: "Mche bora wa pomelo.", descEn: "Quality pomelo seedling." },
+  { cat: "matunda", nameSw: "Mbilimbi za Juice", nameEn: "Bilimbi (Juice Variety)", price: "TSh 2,500", descSw: "Mche wa mbilimbi bora kwa juisi.", descEn: "Bilimbi seedling ideal for juice." },
+  { cat: "matunda", nameSw: "Star Fruit", nameEn: "Star Fruit", price: "TSh 2,500", descSw: "Mche wa star fruit.", descEn: "Star fruit seedling." },
+  { cat: "matunda", nameSw: "Karambola (Star Fruit)", nameEn: "Carambola (Star Fruit)", price: "TSh 3,000", descSw: "Mche wa karambola (star fruit) ulioimarishwa.", descEn: "Selected carambola (star fruit) seedling." },
+  { cat: "matunda", nameSw: "Papai za Kisasa", nameEn: "Improved Papaya", price: "TSh 2,500", descSw: "Mche wa papai la kisasa linalozaa mapema.", descEn: "Early-fruiting improved papaya seedling." },
+  { cat: "matunda", nameSw: "Chikichi Aina ya Tenera", nameEn: "Oil Palm (Tenera Variety)", price: "TSh 5,000", descSw: "Mche bora wa chikichi aina ya Tenera.", descEn: "High-yielding Tenera oil palm seedling." },
+  { cat: "matunda", nameSw: "Mchikichi", nameEn: "Oil Palm Seedling", price: "TSh 5,000", descSw: "Mche bora wa mchikichi.", descEn: "Quality oil palm seedling." },
+  { cat: "matunda", nameSw: "Zabibu", nameEn: "Grapevine (Zabibu)", price: "TSh 4,000", descSw: "Mche bora wa zabibu.", descEn: "Quality grapevine seedling." },
+  { cat: "matunda", nameSw: "Tini (Fig Fruit)", nameEn: "Fig Fruit (Tini)", price: "TSh 15,000", descSw: "Mche wa matunda ya tini (fig).", descEn: "Quality fig fruit seedling." },
+  { cat: "matunda", nameSw: "Kiwifruit", nameEn: "Kiwifruit", price: "TSh 15,000", descSw: "Mche wa matunda ya kiwi.", descEn: "Quality kiwifruit seedling." },
+  { cat: "matunda", nameSw: "Dragon Fruits", nameEn: "Dragon Fruit", price: "TSh 10,000", descSw: "Vipandikizi vya dragon fruit vyenye mizizi imara.", descEn: "Well-rooted dragon fruit cuttings." },
+  { cat: "matunda", nameSw: "Shokishoki", nameEn: "Rambutan (Shokishoki)", price: "TSh 5,000", descSw: "Mche bora wa shokishoki.", descEn: "Quality rambutan seedling." },
+  { cat: "matunda", nameSw: "Dolian", nameEn: "Durian (Dolian)", price: "TSh 5,000", descSw: "Mche bora wa dolian.", descEn: "Quality durian seedling." },
+  { cat: "matunda", nameSw: "Gooseberry", nameEn: "Gooseberry", price: "TSh 3,000", descSw: "Mche bora wa gooseberry.", descEn: "Quality gooseberry seedling." },
+  { cat: "matunda", nameSw: "Mulberry", nameEn: "Mulberry", price: "TSh 3,000", descSw: "Mche bora wa mulberry.", descEn: "Quality mulberry seedling." },
+  { cat: "matunda", nameSw: "Blackberry", nameEn: "Blackberry", price: "TSh 3,000", descSw: "Mche bora wa blackberry.", descEn: "Quality blackberry seedling." },
+  { cat: "matunda", nameSw: "Korosho za Kisasa", nameEn: "Improved Cashew", price: "TSh 2,500", descSw: "Mche wa korosho za kisasa zinazozaa mapema.", descEn: "Early-fruiting improved cashew seedling." },
+  { cat: "matunda", nameSw: "Nazi za Muda Mfupi", nameEn: "Dwarf / Early Coconut", price: "TSh 9,000", descSw: "Mche wa mnazi wa muda mfupi.", descEn: "Early-bearing dwarf coconut seedling." },
+  { cat: "matunda", nameSw: "Tende", nameEn: "Date Palm (Tende)", price: "TSh 7,000", descSw: "Mche bora wa tende.", descEn: "Quality date palm seedling." },
+  { cat: "matunda", nameSw: "Apple za Afrika Kusini", nameEn: "South African Apple", price: "TSh 9,000", descSw: "Mche wa apple kutoka Afrika Kusini.", descEn: "South African apple seedling." },
+  { cat: "matunda", nameSw: "Apple (Mche Mdogo)", nameEn: "Apple (Small Seedling)", price: "TSh 2,500", descSw: "Mche mdogo wa apple wenye afya njema.", descEn: "Healthy small apple seedling." },
+  { cat: "matunda", nameSw: "Apple Aina ya Anna (Mche Mkubwa)", nameEn: "Anna Apple (Large Seedling)", price: "TSh 10,000", descSw: "Mche mkubwa wa apple aina ya Anna.", descEn: "Large vigorous Anna apple seedling." },
+  { cat: "matunda", nameSw: "Tofaa", nameEn: "Malay Apple / Tofaa", price: "TSh 8,000", descSw: "Mche bora wa tofaa.", descEn: "Quality tofaa seedling." },
+  { cat: "matunda", nameSw: "Parachichi Hass", nameEn: "Hass Avocado", price: "TSh 2,500", descSw: "Mche wa kisasa wa parachichi Hass.", descEn: "Modern grafted Hass avocado seedling." },
+  { cat: "matunda", nameSw: "Parachichi za Burundi", nameEn: "Burundi Avocado", price: "TSh 4,000", descSw: "Mche wa parachichi aina ya Burundi.", descEn: "Burundi variety avocado seedling." },
+  { cat: "matunda", nameSw: "Zaituni", nameEn: "Olive (Zaituni)", price: "TSh 5,000", descSw: "Mche bora wa zaituni.", descEn: "Quality olive seedling." },
+  { cat: "matunda", nameSw: "Peas (Pears)", nameEn: "Pears", price: "TSh 9,000", descSw: "Mche bora wa pears.", descEn: "Quality pear seedling." },
+  { cat: "matunda", nameSw: "Plums", nameEn: "Plums", price: "TSh 9,000", descSw: "Mche bora wa plums.", descEn: "Quality plum seedling." },
+  { cat: "matunda", nameSw: "Peaches", nameEn: "Peaches", price: "TSh 9,000", descSw: "Mche bora wa peaches.", descEn: "Quality peach seedling." },
+  { cat: "matunda", nameSw: "Macadamia Nuts", nameEn: "Macadamia Nuts", price: "TSh 5,000", descSw: "Mche bora wa macadamia nuts.", descEn: "Quality macadamia nut seedling." },
+  { cat: "matunda", nameSw: "Madalance", nameEn: "Mandarin (Madalance)", price: "TSh 2,500", descSw: "Mche bora wa madalance.", descEn: "Quality mandarin seedling." },
+  { cat: "matunda", nameSw: "Barungi", nameEn: "Barungi", price: "TSh 2,500", descSw: "Mche bora wa barungi.", descEn: "Quality barungi seedling." },
+  { cat: "matunda", nameSw: "Shelisheli", nameEn: "Breadfruit (Shelisheli)", price: "TSh 15,000", descSw: "Mche bora wa shelisheli.", descEn: "Quality breadfruit seedling." },
+
+  // 3. MIGOMBA
+  { cat: "migomba", nameSw: "Mgomba: Mzuzu", nameEn: "Banana: Mzuzu", price: "TSh 3,000", descSw: "Mche wa mgomba usio na magonjwa.", descEn: "Disease-free banana seedling." },
+  { cat: "migomba", nameSw: "Mgomba: Mshale", nameEn: "Banana: Mshale", price: "TSh 3,000", descSw: "Mche wa mgomba usio na magonjwa.", descEn: "Disease-free banana seedling." },
+  { cat: "migomba", nameSw: "Mgomba: Malindi", nameEn: "Banana: Malindi", price: "TSh 3,000", descSw: "Mche wa mgomba usio na magonjwa.", descEn: "Disease-free banana seedling." },
+  { cat: "migomba", nameSw: "Mgomba: Kisukari", nameEn: "Banana: Kisukari", price: "TSh 3,000", descSw: "Mche wa mgomba usio na magonjwa.", descEn: "Disease-free banana seedling." },
+  { cat: "migomba", nameSw: "Mgomba: Mkono wa Tembo", nameEn: "Banana: Mkono wa Tembo", price: "TSh 3,000", descSw: "Mche wa mgomba usio na magonjwa.", descEn: "Disease-free banana seedling." },
+  { cat: "migomba", nameSw: "Mgomba: FHIA", nameEn: "Banana: FHIA", price: "TSh 3,000", descSw: "Mche wa mgomba wa kisasa aina ya FHIA.", descEn: "Modern high-yield FHIA banana seedling." },
+  { cat: "migomba", nameSw: "Mgomba: Bukoba", nameEn: "Banana: Bukoba", price: "TSh 3,000", descSw: "Mche wa mgomba usio na magonjwa.", descEn: "Disease-free banana seedling." },
+  { cat: "migomba", nameSw: "Mgomba: Mtwike na Mingine", nameEn: "Banana: Mtwike & Others", price: "TSh 3,000", descSw: "Miche ya migomba aina ya Mtwike na nyinginezo.", descEn: "Mtwike and other banana varieties." },
+
+  // 4. VIUNGO
+  { cat: "viungo", nameSw: "Germany Tea", nameEn: "German Chamomile / Germany Tea", price: "TSh 4,000", descSw: "Mche bora wa kiungo na chai ya asili.", descEn: "Quality herb and tea seedling." },
+  { cat: "viungo", nameSw: "Mint Sauce", nameEn: "Mint Sauce Herb", price: "TSh 4,000", descSw: "Mche wa kiungo chenye harufu nzuri.", descEn: "Aromatic culinary herb seedling." },
+  { cat: "viungo", nameSw: "Rosemary", nameEn: "Rosemary", price: "TSh 4,000", descSw: "Mche wa rosemary kwa viungo na afya.", descEn: "Rosemary herb seedling." },
+  { cat: "viungo", nameSw: "Cocoa", nameEn: "Cocoa", price: "TSh 4,000", descSw: "Mche bora wa kakao.", descEn: "Quality cocoa seedling." },
+  { cat: "viungo", nameSw: "Mint", nameEn: "Mint", price: "TSh 4,000", descSw: "Mche wa mint.", descEn: "Fresh mint seedling." },
+  { cat: "viungo", nameSw: "Mdalasini", nameEn: "Cinnamon (Mdalasini)", price: "TSh 4,000", descSw: "Mche bora wa mdalasini.", descEn: "Quality cinnamon seedling." },
+  { cat: "viungo", nameSw: "Ukwaju", nameEn: "Tamarind (Ukwaju)", price: "TSh 2,500", descSw: "Mche bora wa ukwaju.", descEn: "Quality tamarind seedling." },
+  { cat: "viungo", nameSw: "Hina (Ndogo / Kubwa)", nameEn: "Henna (Small / Large)", price: "TSh 4,000 / 10,000", descSw: "Mche wa hina mdogo Tsh 4,000 na mkubwa Tsh 10,000.", descEn: "Small henna seedling TSh 4,000; large TSh 10,000." },
+  { cat: "viungo", nameSw: "Iliki", nameEn: "Cardamom (Iliki)", price: "TSh 4,000", descSw: "Mche bora wa iliki.", descEn: "Quality cardamom seedling." },
+  { cat: "viungo", nameSw: "Karafuu", nameEn: "Clove (Karafuu)", price: "TSh 4,000", descSw: "Mche bora wa karafuu.", descEn: "Quality clove seedling." },
+  { cat: "viungo", nameSw: "Calendula", nameEn: "Calendula", price: "TSh 4,000", descSw: "Mche wa calendula.", descEn: "Calendula herb seedling." },
+  { cat: "viungo", nameSw: "Lavender", nameEn: "Lavender", price: "TSh 4,000", descSw: "Mche wa lavender.", descEn: "Lavender herb seedling." },
+  { cat: "viungo", nameSw: "Yarrow", nameEn: "Yarrow", price: "TSh 4,000", descSw: "Mche wa yarrow.", descEn: "Yarrow herb seedling." },
+  { cat: "viungo", nameSw: "Sweet Thyme", nameEn: "Sweet Thyme", price: "TSh 4,000", descSw: "Mche wa sweet thyme.", descEn: "Sweet thyme herb seedling." },
+  { cat: "viungo", nameSw: "Catnip", nameEn: "Catnip", price: "TSh 4,000", descSw: "Mche wa catnip.", descEn: "Catnip herb seedling." },
+  { cat: "viungo", nameSw: "Greek Oregano", nameEn: "Greek Oregano", price: "TSh 4,000", descSw: "Mche wa Greek oregano.", descEn: "Greek oregano herb seedling." },
+  { cat: "viungo", nameSw: "Chocolate Mint", nameEn: "Chocolate Mint", price: "TSh 4,000", descSw: "Mche wa chocolate mint.", descEn: "Chocolate mint herb seedling." },
+  { cat: "viungo", nameSw: "Spearmint", nameEn: "Spearmint", price: "TSh 4,000", descSw: "Mche wa spearmint.", descEn: "Spearmint herb seedling." },
+  { cat: "viungo", nameSw: "Applemint", nameEn: "Applemint", price: "TSh 4,000", descSw: "Mche wa applemint.", descEn: "Applemint herb seedling." },
+  { cat: "viungo", nameSw: "Marjoram", nameEn: "Marjoram", price: "TSh 4,000", descSw: "Mche wa marjoram.", descEn: "Marjoram herb seedling." },
+  { cat: "viungo", nameSw: "Lemon Verbena", nameEn: "Lemon Verbena", price: "TSh 5,000", descSw: "Mche wa lemon verbena.", descEn: "Lemon verbena herb seedling." },
+  { cat: "viungo", nameSw: "Sage", nameEn: "Sage", price: "TSh 4,000", descSw: "Mche wa sage.", descEn: "Sage herb seedling." },
+
+  // 5. MBAO
+  { cat: "mbao", nameSw: "Mitiki (Teak)", nameEn: "Teak (Mitiki)", price: "TSh 1,000", descSw: "Mche bora wa mti wa mbao (Mitiki).", descEn: "Quality teak timber seedling." },
+  { cat: "mbao", nameSw: "Mikongo", nameEn: "Afzelia (Mikongo)", price: "TSh 1,000", descSw: "Mche bora wa mti wa mbao (Mikongo).", descEn: "Quality mikongo timber seedling." },
+  { cat: "mbao", nameSw: "Mkangazi", nameEn: "African Mahogany (Mkangazi)", price: "TSh 1,000", descSw: "Mche bora wa mkangazi.", descEn: "Quality African mahogany seedling." },
+  { cat: "mbao", nameSw: "Mkaratusi", nameEn: "Eucalyptus (Mkaratusi)", price: "TSh 1,000", descSw: "Mche bora wa mkaratusi.", descEn: "Quality eucalyptus timber seedling." },
+  { cat: "mbao", nameSw: "Grevillea", nameEn: "Grevillea", price: "TSh 1,000", descSw: "Mche bora wa grevillea.", descEn: "Quality grevillea timber seedling." },
+  { cat: "mbao", nameSw: "Msedelela", nameEn: "Cedrela (Msedelela)", price: "TSh 1,000", descSw: "Mche bora wa msedelela.", descEn: "Quality cedrela timber seedling." },
+  { cat: "mbao", nameSw: "Mvule", nameEn: "Mvule (Iroko)", price: "TSh 1,000", descSw: "Mche bora wa mvule.", descEn: "Quality mvule timber seedling." },
+
+  // 6. KIVULI
+  { cat: "kivuli", nameSw: "Midodoma (Mdogo / Mkubwa)", nameEn: "Midodoma Shade Tree (Small / Large)", price: "TSh 3,000 / 10,000", descSw: "Mche wa kivuli mdogo Tsh 3,000 na mkubwa Tsh 10,000.", descEn: "Small shade seedling TSh 3,000; large TSh 10,000." },
+  { cat: "kivuli", nameSw: "Mwavuli", nameEn: "Umbrella Tree (Mwavuli)", price: "TSh 3,000", descSw: "Mche mzuri wa kivuli aina ya mwavuli.", descEn: "Umbrella shade tree seedling." },
+  { cat: "kivuli", nameSw: "Miashoki (Mdogo / Mkubwa)", nameEn: "Ashoka Tree (Small / Large)", price: "TSh 3,000 / 10,000", descSw: "Mche wa miashoki mdogo Tsh 3,000 na mkubwa Tsh 10,000.", descEn: "Small Ashoka seedling TSh 3,000; large TSh 10,000." },
+  { cat: "kivuli", nameSw: "Mharadali (Mdogo / Mkubwa)", nameEn: "Mharadali Shade Tree (Small / Large)", price: "TSh 3,000 / 10,000", descSw: "Mche wa mharadali mdogo Tsh 3,000 na mkubwa Tsh 10,000.", descEn: "Small mharadali seedling TSh 3,000; large TSh 10,000." },
+  { cat: "kivuli", nameSw: "Kodia", nameEn: "Cordia (Kodia)", price: "TSh 10,000", descSw: "Mche wa kivuli na mapambo aina ya kodia.", descEn: "Cordia shade and ornamental tree seedling." },
+
+  // 7. MAUA
+  { cat: "maua", nameSw: "Royal Palm", nameEn: "Royal Palm", price: "TSh 15,000", descSw: "Mche wa pambo wa Royal Palm.", descEn: "Ornamental Royal Palm seedling." },
+  { cat: "maua", nameSw: "Madagascar Palm", nameEn: "Madagascar Palm", price: "TSh 15,000", descSw: "Mche wa pambo wa Madagascar Palm.", descEn: "Ornamental Madagascar Palm seedling." },
+  { cat: "maua", nameSw: "Bismarck Palm", nameEn: "Bismarck Palm", price: "TSh 60,000", descSw: "Mche adimu na wa kifahari wa Bismarck Palm.", descEn: "Premium ornamental Bismarck Palm." },
+  { cat: "maua", nameSw: "Golden Palm", nameEn: "Golden Palm", price: "TSh 15,000", descSw: "Mche wa pambo wa Golden Palm.", descEn: "Ornamental Golden Palm seedling." },
+  { cat: "maua", nameSw: "Tanga Palm", nameEn: "Tanga Palm", price: "TSh 15,000", descSw: "Mche wa pambo wa Tanga Palm.", descEn: "Ornamental Tanga Palm seedling." },
+  { cat: "maua", nameSw: "Finger Palm", nameEn: "Finger Palm", price: "TSh 15,000", descSw: "Mche wa pambo wa Finger Palm.", descEn: "Ornamental Finger Palm seedling." },
+  { cat: "maua", nameSw: "Alexandria Palm", nameEn: "Alexandria Palm", price: "TSh 15,000", descSw: "Mche wa pambo wa Alexandria Palm.", descEn: "Ornamental Alexandria Palm seedling." },
+  { cat: "maua", nameSw: "Sago / American Palm", nameEn: "Sago / American Palm", price: "TSh 30,000", descSw: "Mche wa pambo wa Sago / American Palm.", descEn: "Ornamental Sago / American Palm." },
+  { cat: "maua", nameSw: "Mussaenda", nameEn: "Mussaenda", price: "TSh 50,000", descSw: "Ua la kupendeza aina ya Mussaenda.", descEn: "Ornamental Mussaenda flowering shrub." },
+  { cat: "maua", nameSw: "Rose", nameEn: "Rose Flower", price: "TSh 10,000", descSw: "Mche wa ua la Rose.", descEn: "Ornamental Rose plant." },
+  { cat: "maua", nameSw: "Bougainvillea", nameEn: "Bougainvillea", price: "TSh 5,000", descSw: "Mche wa ua la Bougainvillea.", descEn: "Ornamental Bougainvillea plant." },
+  { cat: "maua", nameSw: "Jesus Flower", nameEn: "Crown of Thorns (Jesus Flower)", price: "TSh 10,000", descSw: "Mche wa ua la Jesus Flower.", descEn: "Ornamental Crown of Thorns plant." },
+  { cat: "maua", nameSw: "Poinsettia", nameEn: "Poinsettia", price: "TSh 10,000", descSw: "Mche wa ua la Poinsettia.", descEn: "Ornamental Poinsettia plant." },
+  { cat: "maua", nameSw: "Araucaria", nameEn: "Araucaria (Christmas Pine)", price: "TSh 15,000", descSw: "Mche wa pambo wa Araucaria.", descEn: "Ornamental Araucaria tree." },
+  { cat: "maua", nameSw: "Paris Xmas", nameEn: "Paris Xmas Tree", price: "TSh 20,000", descSw: "Mche wa pambo wa Paris Xmas.", descEn: "Ornamental Paris Xmas tree." },
+  { cat: "maua", nameSw: "Plumeria", nameEn: "Plumeria (Frangipani)", price: "TSh 20,000", descSw: "Mche wa ua la Plumeria.", descEn: "Ornamental Plumeria flowering tree." }
+];
+
+const catLabels = {
+  sw: {
+    all: "Zote",
+    miembe: "1. Miembe",
+    matunda: "2. Matunda Mengine",
+    migomba: "3. Migomba",
+    viungo: "4. Viungo",
+    mbao: "5. Mbao",
+    kivuli: "6. Kivuli",
+    maua: "7. Maua"
+  },
+  en: {
+    all: "All",
+    miembe: "1. Mangoes",
+    matunda: "2. Other Fruits",
+    migomba: "3. Bananas",
+    viungo: "4. Herbs & Spices",
+    mbao: "5. Timber",
+    kivuli: "6. Shade Trees",
+    maua: "7. Flowers & Palms"
+  }
+};
+
+const uiText = {
   sw: {
     langCode: "sw",
     toggleLabel: "EN",
-    pageTitle: "GreenGrow Nursery | Miche Bora na Kilimo Biashara",
-    tagline: "Tunakuza Leo, Tunakijanisha Kesho",
+    pageTitle: "GreenGrow Nursery | Miche Bora ya Kisasa - SUA Morogoro",
+    tagline: "Miche Bora ya Kisasa Iliyoandaliwa na Wataalamu Kutoka Chuo Kikuu cha Kilimo SUA Morogoro",
     searchAria: "Tafuta",
     profileAria: "Wasifu",
     menuAria: "Menyu",
-    searchPlaceholder: "Tafuta bidhaa au huduma...",
+    searchPlaceholder: "Tafuta mche, matunda, viungo, maua au huduma...",
     navHome: "Mwanzo",
-    navProducts: "Bidhaa",
+    navProducts: "Miche & Bidhaa",
     navServices: "Huduma",
     navContact: "Mawasiliano",
     heroTitle: "Karibu GreenGrow Nursery",
-    heroSubtitle: "Tunatoa miche bora yenye afya na suluhisho za kilimo cha kisasa kwa wakulima, bustani, na maeneo ya kijani.",
-    heroCta: "Tazama Bidhaa",
-    aimsTitle: "Malengo Yetu",
-    aimsText: "Kutoa miche ya uhakika, kuongeza uzalishaji wa matunda na mazao, na kukuza mazingira endelevu ya kijani.",
-    funcTitle: "Majukumu Yetu",
-    funcText: "Kuzalisha miche bora, kushauri wakulima juu ya upandaji na utunzaji, na kusaidia mashamba na bustani.",
-    foundTitle: "Misingi Yetu",
-    foundText: "Tumejikita katika mbinu bora za kilimo, uchaguzi wa mbegu zenye afya, uaminifu kwa wakulima, na matokeo ya muda mrefu.",
-    plansTitle: "Mipango Mikubwa",
-    plansText: "Kupanua vitalu mama, kuongeza uzalishaji wa miche, kuanzisha mifumo ya kisasa ya vitalu nyumba, na kuwawezesha wakulima wengi zaidi.",
-    productsHeading: "Bidhaa Zetu",
+    heroSubtitle: "Unapata miche ya kisasa inayozaa kuanzia miezi, mwaka, miaka miwili hadi mitatu. Miche hii imeandaliwa kitaalamu kutoka Chuo Kikuu cha Kilimo SUA, Morogoro.",
+    heroCta: "Tazama Miche Yote",
+    promoBanner: '<strong>USAFIRISHAJI & PUNGUZO MAALUM:</strong> Tunakutumia kuanzia <strong>miche 15</strong> popote Tanzania (nauli ni juu ya mteja). Pia tunapokea oda za makampuni, taasisi, mashirika au watu binafsi wanaofanya miradi mikubwa ya kilimo cha matunda — ukihitaji <strong>miche zaidi ya 1,000</strong> tuna ofa ya <strong>punguzo maalum</strong> kwa ajili yako!',
+    aimsTitle: "Ubora wa SUA Morogoro",
+    aimsText: "Miche yote imeandaliwa na wataalamu kutoka Chuo Kikuu cha Kilimo SUA Morogoro ili kuzaa mapema na kutoa mavuno mengi.",
+    funcTitle: "Usafirishaji Mikoani",
+    funcText: "Tunatuma miche kuanzia miche 15 kwenda mkoa wowote Tanzania kwa usalama na uaminifu (nauli ni juu ya mteja).",
+    foundTitle: "Miradi Mikubwa & Taasisi",
+    foundText: "Tunahudumia wakulima binafsi, makampuni, mashirika, na taasisi zenye miradi mikubwa ya kilimo cha matunda na miti.",
+    plansTitle: "Punguzo Oda Kubwa",
+    plansText: "Ukihitaji miche zaidi ya 1,000 unapata punguzo maalum la bei. Tunapatikana SUA na Boma Road, Morogoro Mjini.",
+    productsHeading: "Orodha ya Miche Iliyopo",
     orderBtn: "Agiza WhatsApp",
-    pMangoTitle: "Mche wa Embe",
-    pMangoDesc: "Miche bora ya embe iliyochaguliwa kwa ukuaji mzuri na uzalishaji wa matunda mengi.",
-    pMangoMsg: "Habari GreenGrow Nursery, nahitaji kuagiza Mche wa Embe (TSh 2,500).",
-    pAvocadoTitle: "Mche wa Parachichi",
-    pAvocadoDesc: "Miche yenye afya ya parachichi iliyochaguliwa kwa uanzishaji imara wa shamba.",
-    pAvocadoMsg: "Habari GreenGrow Nursery, nahitaji kuagiza Mche wa Parachichi (TSh 2,500).",
-    pGuavaTitle: "Mche wa Pera",
-    pGuavaDesc: "Miche yenye afya ya mapera inayofaa kwa mashamba ya kibiashara na bustani za nyumbani.",
-    pGuavaMsg: "Habari GreenGrow Nursery, nahitaji kuagiza Mche wa Pera (TSh 2,500).",
-    pAppleSmallTitle: "Mche wa Apple (Mche Mdogo)",
-    pAppleSmallDesc: "Mche mdogo wa apple wenye afya njema, bora kwa upandaji wa awali shambani au bustanini.",
-    pAppleSmallMsg: "Habari GreenGrow Nursery, nahitaji kuagiza Mche wa Apple Mdogo (TSh 2,500).",
-    pOrangeTitle: "Mche wa Chungwa",
-    pOrangeDesc: "Miche ya machungwa iliyotunzwa vizuri kwa kilimo cha uhakika cha matunda jamii ya michungwa.",
-    pOrangeMsg: "Habari GreenGrow Nursery, nahitaji kuagiza Mche wa Chungwa (TSh 3,000).",
-    pBananaTitle: "Mche wa Mgomba",
-    pBananaDesc: "Miche na machipukizi ya migomba yenye nguvu na isiyo na magonjwa kwa mavuno mengi.",
-    pBananaMsg: "Habari GreenGrow Nursery, nahitaji kuagiza Mche wa Mgomba (TSh 5,000).",
-    pLoquatTitle: "Mche wa Loquat",
-    pLoquatDesc: "Miche bora ya loquat kwa wakulima wanaopenda kuongeza aina mbalimbali za matunda shambani.",
-    pLoquatMsg: "Habari GreenGrow Nursery, nahitaji kuagiza Mche wa Loquat (TSh 10,000).",
-    pDragonTitle: "Dragon Fruit",
-    pDragonDesc: "Vipandikizi vya dragon fruit vyenye mizizi imara tayari kwa kukua haraka na kuzaa matunda.",
-    pDragonMsg: "Habari GreenGrow Nursery, nahitaji kuagiza Dragon Fruit (TSh 10,000).",
-    pAnnaAppleTitle: "Apple Aina ya Anna (Mche Mkubwa)",
-    pAnnaAppleDesc: "Mche mkubwa wa apple aina ya Anna wenye nguvu kwa ukuaji wa haraka na uzalishaji mzuri.",
-    pAnnaAppleMsg: "Habari GreenGrow Nursery, nahitaji kuagiza Apple aina ya Anna Mche Mkubwa (TSh 10,000).",
-    pFruitsTitle: "Matunda",
-    pFruitsDesc: "Aina mbalimbali za matunda na miche inayotoa matunda kwa ajili ya mashamba na nyumbani.",
-    pFruitsMsg: "Habari GreenGrow Nursery, nahitaji kuagiza Matunda.",
-    pOtherTitle: "Miche Mingine",
-    pOtherDesc: "Miche ya ziada ya matunda, miti ya kivuli, na mazao mbalimbali inapatikana kwa oda.",
-    pOtherMsg: "Habari GreenGrow Nursery, nahitaji kuulizia kuhusu Miche Mingine.",
     servicesHeading: "Huduma Zetu",
     sExtTitle: "Ushauri na Ugani wa Kilimo",
-    sExtDesc: "Mwongozo wa kitaalamu na ushauri wa shambani kwa wakulima na wazalishaji.",
+    sExtDesc: "Mwongozo wa kitaalamu na ushauri wa shambani kutoka wataalamu wa kilimo kwa wakulima na wazalishaji.",
     sLandTitle: "Ubunifu wa Mandhari (Landscaping)",
-    sLandDesc: "Mpangilio na ubunifu wa bustani na maeneo ya kijani kwa makazi, ofisi, na taasisi.",
-    sSeedTitle: "Huduma ya Miche",
-    sSeedDesc: "Usambazaji na utunzaji wa miche yenye afya kulingana na mahitaji yako ya upandaji.",
+    sLandDesc: "Mpangilio na ubunifu wa bustani, maua, na miti ya kivuli kwa makazi, ofisi, na taasisi.",
+    sSeedTitle: "Usambazaji wa Miche (Oda Ndogo & Kubwa)",
+    sSeedDesc: "Tunatuma miche kuanzia 15 popote Tanzania na kutoa punguzo maalum kwa oda za miche 1,000+.",
     sGreenTitle: "Ujenzi wa Vitalu Nyumba (Greenhouse)",
     sGreenDesc: "Ufungaji na mwongozo wa mifumo ya kilimo cha ndani ya kitalu nyumba na vitalu vya miche.",
     sFertTitle: "Uwekaji wa Mbolea",
-    sFertDesc: "Ulishaji sahihi wa virutubisho na matumizi ya mbolea kwa ukuaji imara wa mazao.",
-    contactHeading: "Mawasiliano",
+    sFertDesc: "Ulishaji sahihi wa virutubisho na matumizi ya mbolea kwa ukuaji imara na matunda mengi.",
+    contactHeading: "Mawasiliano & Mahali Tulipo",
+    locationText: "📍 Tunapatikana: SUA na Boma Road, Morogoro Mjini | Simu: 0719 284 702",
+    callLabel: "Piga Simu: 0719 284 702",
     emailLabel: "Barua Pepe: dottonoel38@gmail.com",
     footerTagline: "Tunakuza Leo, Tunakijanisha Kesho"
   },
   en: {
     langCode: "en",
     toggleLabel: "SW",
-    pageTitle: "GreenGrow Nursery | Quality Seedlings & Agribusiness",
-    tagline: "Growing Today, Greening Tomorrow",
+    pageTitle: "GreenGrow Nursery | Modern Seedlings - SUA Morogoro",
+    tagline: "Modern Early-Fruiting Seedlings Prepared by Experts from Sokoine University of Agriculture (SUA) Morogoro",
     searchAria: "Search",
     profileAria: "Profile",
     menuAria: "Menu",
-    searchPlaceholder: "Search products or services...",
+    searchPlaceholder: "Search seedlings, fruits, spices, flowers or services...",
     navHome: "Home",
-    navProducts: "Products",
+    navProducts: "Seedlings & Products",
     navServices: "Services",
     navContact: "Contact",
     heroTitle: "Welcome to GreenGrow Nursery",
-    heroSubtitle: "Supplying healthy, quality seedlings and practical horticultural solutions for farmers, gardens, and green spaces.",
-    heroCta: "Explore Products",
-    aimsTitle: "Aims",
-    aimsText: "To supply reliable planting materials, raise fruit and crop productivity, and promote sustainable greenery.",
-    funcTitle: "Functions",
-    funcText: "Propagating quality seedlings, advising growers on planting and care, and supporting farms and landscapes.",
-    foundTitle: "Foundations",
-    foundText: "Rooted in sound horticultural practices, healthy stock selection, grower trust, and long-term impact.",
-    plansTitle: "Huge Plans",
-    plansText: "Expanding mother blocks, scaling nursery output, introducing modern greenhouse systems, and empowering more growers.",
-    productsHeading: "Products",
+    heroSubtitle: "Get modern grafted seedlings that start fruiting from a few months, 1 year, up to 2–3 years. Professionally raised at SUA Morogoro.",
+    heroCta: "Browse All Seedlings",
+    promoBanner: '<strong>DELIVERY & BULK DISCOUNT:</strong> We deliver starting from <strong>15 seedlings</strong> anywhere in Tanzania (transport paid by customer). We also supply companies, institutions, NGOs, and individual large-scale fruit projects — order <strong>1,000+ seedlings</strong> for a <strong>special discount</strong>!',
+    aimsTitle: "SUA Morogoro Quality",
+    aimsText: "All seedlings are raised by agricultural specialists from SUA Morogoro for early fruiting and high yields.",
+    funcTitle: "Nationwide Delivery",
+    funcText: "We ship orders starting from 15 seedlings safely to any region in Tanzania (transport fee covered by buyer).",
+    foundTitle: "Large Projects & Institutions",
+    foundText: "We supply individual farmers, companies, NGOs, and institutions setting up large fruit orchards and tree plantations.",
+    plansTitle: "Bulk Order Discounts",
+    plansText: "Orders above 1,000 seedlings qualify for a special discounted rate. Located at SUA and Boma Road, Morogoro Town.",
+    productsHeading: "Available Seedlings Catalog",
     orderBtn: "Order on WhatsApp",
-    pMangoTitle: "Mango",
-    pMangoDesc: "Quality mango seedlings selected for healthy growth and fruit production.",
-    pMangoMsg: "Hello GreenGrow Nursery, I want to order Mango (TSh 2,500).",
-    pAvocadoTitle: "Avocado",
-    pAvocadoDesc: "Healthy avocado seedlings selected for strong orchard establishment.",
-    pAvocadoMsg: "Hello GreenGrow Nursery, I want to order Avocado (TSh 2,500).",
-    pGuavaTitle: "Guava",
-    pGuavaDesc: "Healthy guava seedlings suitable for commercial plots and home gardens.",
-    pGuavaMsg: "Hello GreenGrow Nursery, I want to order Guava (TSh 2,500).",
-    pAppleSmallTitle: "Apple (Small Seedling)",
-    pAppleSmallDesc: "Healthy small apple seedling ideal for early orchard or garden planting.",
-    pAppleSmallMsg: "Hello GreenGrow Nursery, I want to order Apple Small Seedling (TSh 2,500).",
-    pOrangeTitle: "Orange",
-    pOrangeDesc: "Well-cared orange seedlings grown for reliable citrus farming.",
-    pOrangeMsg: "Hello GreenGrow Nursery, I want to order Orange (TSh 3,000).",
-    pBananaTitle: "Banana Plant",
-    pBananaDesc: "Vigorous, disease-free banana suckers and seedlings for high-yield plantations.",
-    pBananaMsg: "Hello GreenGrow Nursery, I want to order Banana Plant (TSh 5,000).",
-    pLoquatTitle: "Loquat",
-    pLoquatDesc: "Quality loquat seedlings for fruit growers looking to diversify orchards.",
-    pLoquatMsg: "Hello GreenGrow Nursery, I want to order Loquat (TSh 10,000).",
-    pDragonTitle: "Dragon Fruit",
-    pDragonDesc: "Healthy rooted dragon fruit cuttings ready for fast climbing and fruiting.",
-    pDragonMsg: "Hello GreenGrow Nursery, I want to order Dragon Fruit (TSh 10,000).",
-    pAnnaAppleTitle: "Anna Apple (Large Seedling)",
-    pAnnaAppleDesc: "Vigorous large Anna apple seedling for strong growth and fruiting.",
-    pAnnaAppleMsg: "Hello GreenGrow Nursery, I want to order Anna Apple Large Seedling (TSh 10,000).",
-    pFruitsTitle: "Fruits",
-    pFruitsDesc: "Selected fruit varieties and fruit-bearing planting stock for farms and homes.",
-    pFruitsMsg: "Hello GreenGrow Nursery, I want to order Fruits.",
-    pOtherTitle: "Other Seedlings",
-    pOtherDesc: "Additional fruit, shade, and crop seedlings available on request.",
-    pOtherMsg: "Hello GreenGrow Nursery, I want to inquire about Other Seedlings.",
-    servicesHeading: "Services",
-    sExtTitle: "Agricultural Extension and Advice",
-    sExtDesc: "Practical agronomic guidance and field advisory for farmers and growers.",
+    servicesHeading: "Our Services",
+    sExtTitle: "Agricultural Extension & Advice",
+    sExtDesc: "Professional agronomic guidance and field advisory from trained specialists for farmers and growers.",
     sLandTitle: "Landscape Design",
-    sLandDesc: "Layout and green space design for compounds, gardens, and institutions.",
-    sSeedTitle: "Seedling Service",
-    sSeedDesc: "Supply and care of healthy seedlings tailored to your planting needs.",
+    sLandDesc: "Garden, flower, and shade-tree layout design for homes, offices, and institutions.",
+    sSeedTitle: "Seedling Supply (Retail & Bulk)",
+    sSeedDesc: "Delivery from 15 seedlings anywhere in Tanzania plus special discounts on 1,000+ seedling orders.",
     sGreenTitle: "Greenhouse Installation",
-    sGreenDesc: "Setup and guidance for controlled-environment structures and nurseries.",
+    sGreenDesc: "Setup and guidance for controlled-environment greenhouse structures and nurseries.",
     sFertTitle: "Fertilizer Application",
-    sFertDesc: "Proper nutrient feeding and fertilizer application for strong crop growth.",
-    contactHeading: "Contact",
+    sFertDesc: "Proper crop nutrition and fertilizer application programs for vigorous growth and fruiting.",
+    contactHeading: "Contact & Location",
+    locationText: "📍 Location: SUA & Boma Road, Morogoro Town | Call: 0719 284 702",
+    callLabel: "Call: 0719 284 702",
     emailLabel: "Email: dottonoel38@gmail.com",
     footerTagline: "Growing Today, Greening Tomorrow"
   }
 };
 
-let currentLang = "sw";
-const waPhone = "255719284702";
+function renderProducts() {
+  const grid = document.getElementById("productGrid");
+  const query = document.getElementById("searchInput").value.toLowerCase().trim();
+  const labels = catLabels[currentLang];
+  const orderText = uiText[currentLang].orderBtn;
+
+  grid.innerHTML = "";
+
+  catalog.forEach(item => {
+    const name = currentLang === "sw" ? item.nameSw : item.nameEn;
+    const desc = currentLang === "sw" ? item.descSw : item.descEn;
+    const catBadge = labels[item.cat];
+
+    const matchesCat = activeCategory === "all" || item.cat === activeCategory;
+    const searchableContent = `${item.nameSw} ${item.nameEn} ${item.descSw} ${item.descEn} ${item.price} ${catBadge}`.toLowerCase();
+    const matchesQuery = !query || searchableContent.includes(query);
+
+    if (matchesCat && matchesQuery) {
+      const msg = currentLang === "sw"
+        ? `Habari GreenGrow Nursery, nahitaji kuagiza ${item.nameSw} (${item.price}).`
+        : `Hello GreenGrow Nursery, I want to order ${item.nameEn} (${item.price}).`;
+
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <div>
+          <span class="badge">${catBadge}</span>
+          <h3>${name}</h3>
+          <p>${desc}</p>
+        </div>
+        <div>
+          <div class="price">${item.price}</div>
+          <a class="btn" href="https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}" target="_blank">${orderText}</a>
+        </div>
+      `;
+      grid.appendChild(card);
+    }
+  });
+}
+
+function setCategory(cat, btnEl) {
+  activeCategory = cat;
+  document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+  btnEl.classList.add("active");
+  renderProducts();
+}
 
 function applyLanguage(lang) {
   currentLang = lang;
-  const t = translations[lang];
+  const t = uiText[lang];
+  const c = catLabels[lang];
+
   document.documentElement.lang = t.langCode;
   document.getElementById("pageTitle").textContent = t.pageTitle;
   document.getElementById("langToggleBtn").textContent = t.toggleLabel;
@@ -630,6 +781,7 @@ function applyLanguage(lang) {
   document.getElementById("heroTitle").textContent = t.heroTitle;
   document.getElementById("heroSubtitle").textContent = t.heroSubtitle;
   document.getElementById("heroCta").textContent = t.heroCta;
+  document.getElementById("promoBanner").innerHTML = t.promoBanner;
 
   document.getElementById("aimsTitle").textContent = t.aimsTitle;
   document.getElementById("aimsText").textContent = t.aimsText;
@@ -642,26 +794,9 @@ function applyLanguage(lang) {
 
   document.getElementById("productsHeading").textContent = t.productsHeading;
 
-  const products = [
-    ["pMango", t.pMangoTitle, t.pMangoDesc, t.pMangoMsg],
-    ["pAvocado", t.pAvocadoTitle, t.pAvocadoDesc, t.pAvocadoMsg],
-    ["pGuava", t.pGuavaTitle, t.pGuavaDesc, t.pGuavaMsg],
-    ["pAppleSmall", t.pAppleSmallTitle, t.pAppleSmallDesc, t.pAppleSmallMsg],
-    ["pOrange", t.pOrangeTitle, t.pOrangeDesc, t.pOrangeMsg],
-    ["pBanana", t.pBananaTitle, t.pBananaDesc, t.pBananaMsg],
-    ["pLoquat", t.pLoquatTitle, t.pLoquatDesc, t.pLoquatMsg],
-    ["pDragon", t.pDragonTitle, t.pDragonDesc, t.pDragonMsg],
-    ["pAnnaApple", t.pAnnaAppleTitle, t.pAnnaAppleDesc, t.pAnnaAppleMsg],
-    ["pFruits", t.pFruitsTitle, t.pFruitsDesc, t.pFruitsMsg],
-    ["pOther", t.pOtherTitle, t.pOtherDesc, t.pOtherMsg]
-  ];
-
-  products.forEach(([key, title, desc, msg]) => {
-    document.getElementById(key + "Title").textContent = title;
-    document.getElementById(key + "Desc").textContent = desc;
-    const btn = document.getElementById(key + "Btn");
-    btn.textContent = t.orderBtn;
-    btn.href = `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`;
+  document.querySelectorAll(".cat-btn").forEach(btn => {
+    const key = btn.getAttribute("data-cat");
+    btn.textContent = c[key];
   });
 
   document.getElementById("servicesHeading").textContent = t.servicesHeading;
@@ -677,8 +812,12 @@ function applyLanguage(lang) {
   document.getElementById("sFertDesc").textContent = t.sFertDesc;
 
   document.getElementById("contactHeading").textContent = t.contactHeading;
+  document.getElementById("locationText").textContent = t.locationText;
+  document.getElementById("callBtn").textContent = t.callLabel;
   document.getElementById("emailBtn").textContent = t.emailLabel;
   document.getElementById("footerTagline").textContent = t.footerTagline;
+
+  renderProducts();
 }
 
 function toggleLanguage() {
@@ -707,11 +846,12 @@ function closeMenu() {
 }
 
 function filterItems() {
+  renderProducts();
   var query = document.getElementById("searchInput").value.toLowerCase();
-  var items = document.getElementsByClassName("searchable");
-  for (var i = 0; i < items.length; i++) {
-    var text = items[i].textContent.toLowerCase();
-    items[i].style.display = text.indexOf(query) > -1 ? "" : "none";
+  var services = document.getElementsByClassName("searchable-service");
+  for (var i = 0; i < services.length; i++) {
+    var text = services[i].textContent.toLowerCase();
+    services[i].style.display = text.indexOf(query) > -1 ? "" : "none";
   }
 }
 
