@@ -68,6 +68,14 @@ header p { margin: 5px 0 0 0; font-size: 14px; }
   align-items: center;
   justify-content: center;
   color: #111827;
+  width: 32px;
+  height: 32px;
+}
+.close-x {
+  font-size: 24px;
+  font-weight: bold;
+  line-height: 1;
+  color: #111827;
 }
 .avatar-badge {
   width: 38px;
@@ -89,6 +97,8 @@ header p { margin: 5px 0 0 0; font-size: 14px; }
   background: #ffffff;
   padding: 10px 18px 14px 18px;
   border-bottom: 1px solid #e5e7eb;
+  position: relative;
+  z-index: 999;
 }
 .search-drawer.open {
   display: block;
@@ -104,29 +114,58 @@ header p { margin: 5px 0 0 0; font-size: 14px; }
   font-size: 15px;
 }
 
+/* Vertical Full-Width Dropdown Menu (kama mfano) */
 .nav-menu {
   display: none;
+  flex-direction: column;
   background: #ffffff;
-  padding: 12px 18px;
-  text-align: center;
-  border-bottom: 1px solid #e5e7eb;
+  width: 100%;
+  position: sticky;
+  top: 62px;
+  z-index: 998;
+  border-bottom: 2px solid #e5e7eb;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
 }
 .nav-menu.open {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 14px;
 }
 .nav-menu a {
-  color: #14532d;
+  color: #1f2937;
   text-decoration: none;
-  font-weight: bold;
+  font-weight: 600;
   font-size: 15px;
-  padding: 6px 10px;
-  border-radius: 6px;
+  padding: 16px 22px;
+  border-bottom: 1px solid #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background 0.15s, color 0.15s;
+}
+.nav-menu a:last-child {
+  border-bottom: none;
 }
 .nav-menu a:hover {
-  background: #dcfce7;
+  background: #f0fdf4;
+  color: #15803d;
+}
+.nav-menu a::after {
+  content: "›";
+  font-size: 20px;
+  color: #9ca3af;
+}
+.nav-menu a:hover::after {
+  color: #15803d;
+}
+
+.menu-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25);
+  z-index: 990;
+}
+.menu-backdrop.open {
+  display: block;
 }
 
 .hero {
@@ -345,11 +384,13 @@ footer {
     <a href="#home" class="avatar-badge" id="profileLink" aria-label="Wasifu">D</a>
 
     <button type="button" class="icon-btn" id="menuBtn" aria-label="Menyu" onclick="toggleMenu()">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-        <line x1="3" y1="6" x2="21" y2="6"></line>
-        <line x1="3" y1="12" x2="21" y2="12"></line>
-        <line x1="3" y1="18" x2="21" y2="18"></line>
-      </svg>
+      <span id="menuIcon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </span>
     </button>
   </div>
 </div>
@@ -357,6 +398,8 @@ footer {
 <div class="search-drawer" id="searchDrawer">
   <input type="text" id="searchInput" placeholder="Tafuta mche, matunda, viungo, maua au huduma..." onkeyup="filterItems()">
 </div>
+
+<div class="menu-backdrop" id="menuBackdrop" onclick="closeMenu()"></div>
 
 <nav class="nav-menu" id="navMenu">
   <a href="#home" id="navHome" onclick="closeMenu()">Mwanzo</a>
@@ -467,6 +510,15 @@ footer {
 const waPhone = "255719284702";
 let currentLang = "sw";
 let activeCategory = "all";
+
+const hamburgerSvg = `
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+    <line x1="3" y1="6" x2="21" y2="6"></line>
+    <line x1="3" y1="12" x2="21" y2="12"></line>
+    <line x1="3" y1="18" x2="21" y2="18"></line>
+  </svg>
+`;
+const closeSvg = `<span class="close-x">&times;</span>`;
 
 const catalog = [
   // 1. MIEMBE
@@ -595,7 +647,11 @@ const catalog = [
   { cat: "maua", nameSw: "Poinsettia", nameEn: "Poinsettia", price: "TSh 10,000", descSw: "Mche wa ua la Poinsettia.", descEn: "Ornamental Poinsettia plant." },
   { cat: "maua", nameSw: "Araucaria", nameEn: "Araucaria (Christmas Pine)", price: "TSh 15,000", descSw: "Mche wa pambo wa Araucaria.", descEn: "Ornamental Araucaria tree." },
   { cat: "maua", nameSw: "Paris Xmas", nameEn: "Paris Xmas Tree", price: "TSh 20,000", descSw: "Mche wa pambo wa Paris Xmas.", descEn: "Ornamental Paris Xmas tree." },
-  { cat: "maua", nameSw: "Plumeria", nameEn: "Plumeria (Frangipani)", price: "TSh 20,000", descSw: "Mche wa ua la Plumeria.", descEn: "Ornamental Plumeria flowering tree." }
+  { cat: "maua", nameSw: "Plumeria", nameEn: "Plumeria (Frangipani)", price: "TSh 20,000", descSw: "Mche wa ua la Plumeria.", descEn: "Ornamental Plumeria flowering tree." },
+
+  // KADI ZA JUMLA ZA MWANZO
+  { cat: "matunda", nameSw: "Matunda (Oda Maalum)", nameEn: "Fruits (Custom Order)", price: "Kwa Makubaliano / Oda", descSw: "Aina mbalimbali za matunda na miche inayotoa matunda kwa mashamba na nyumbani.", descEn: "Selected fruit varieties and fruiting stock for farms and homes." },
+  { cat: "matunda", nameSw: "Miche Mingine", nameEn: "Other Seedlings", price: "Kwa Makubaliano / Oda", descSw: "Miche ya ziada ya matunda, kivuli, au mazao mengine inayopatikana kwa oda.", descEn: "Additional fruit, shade, or crop seedlings available on request." }
 ];
 
 const catLabels = {
@@ -824,10 +880,17 @@ function toggleLanguage() {
   applyLanguage(currentLang === "sw" ? "en" : "sw");
 }
 
+function updateMenuIcon(isOpen) {
+  document.getElementById("menuIcon").innerHTML = isOpen ? closeSvg : hamburgerSvg;
+}
+
 function toggleSearch() {
   var drawer = document.getElementById("searchDrawer");
   var menu = document.getElementById("navMenu");
+  var backdrop = document.getElementById("menuBackdrop");
   menu.classList.remove("open");
+  backdrop.classList.remove("open");
+  updateMenuIcon(false);
   drawer.classList.toggle("open");
   if (drawer.classList.contains("open")) {
     document.getElementById("searchInput").focus();
@@ -837,12 +900,17 @@ function toggleSearch() {
 function toggleMenu() {
   var menu = document.getElementById("navMenu");
   var drawer = document.getElementById("searchDrawer");
+  var backdrop = document.getElementById("menuBackdrop");
   drawer.classList.remove("open");
-  menu.classList.toggle("open");
+  var willOpen = !menu.classList.toggle("open") ? false : true;
+  backdrop.classList.toggle("open", willOpen);
+  updateMenuIcon(willOpen);
 }
 
 function closeMenu() {
   document.getElementById("navMenu").classList.remove("open");
+  document.getElementById("menuBackdrop").classList.remove("open");
+  updateMenuIcon(false);
 }
 
 function filterItems() {
