@@ -588,6 +588,170 @@ h2 {
 .sms-btn { background: #0284c7; }
 .email-btn { background: #14532d; }
 
+/* Floating AI Assistant Widget */
+.ai-fab {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1500;
+  background: #14532d;
+  color: #ffffff;
+  border: 2px solid #bbf7d0;
+  border-radius: 999px;
+  padding: 12px 18px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 10px 24px rgba(20, 83, 45, 0.35);
+  transition: transform 0.15s, background 0.2s;
+}
+.ai-fab:hover {
+  background: #15803d;
+  transform: translateY(-2px);
+}
+.ai-chat-panel {
+  display: none;
+  position: fixed;
+  bottom: 78px;
+  right: 20px;
+  width: 350px;
+  max-width: calc(100vw - 24px);
+  height: 470px;
+  max-height: calc(100vh - 110px);
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.24);
+  z-index: 1600;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #d1fae5;
+}
+.ai-chat-panel.open {
+  display: flex;
+}
+.ai-chat-header {
+  background: #14532d;
+  color: #ffffff;
+  padding: 13px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.ai-header-title {
+  font-weight: bold;
+  font-size: 15px;
+}
+.ai-header-sub {
+  font-size: 11px;
+  color: #bbf7d0;
+  margin-top: 2px;
+}
+.ai-close-btn {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  border: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.ai-quick-prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 10px;
+  background: #f0fdf4;
+  border-bottom: 1px solid #dcfce7;
+}
+.ai-chip {
+  background: #ffffff;
+  color: #14532d;
+  border: 1px solid #86efac;
+  border-radius: 14px;
+  padding: 4px 9px;
+  font-size: 11px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.ai-chip:hover {
+  background: #15803d;
+  color: #ffffff;
+  border-color: #15803d;
+}
+.ai-messages {
+  flex: 1;
+  padding: 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #f8fafc;
+}
+.ai-msg {
+  max-width: 86%;
+  padding: 9px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  word-wrap: break-word;
+}
+.ai-msg.bot {
+  align-self: flex-start;
+  background: #ffffff;
+  color: #1e293b;
+  border: 1px solid #e2e8f0;
+  border-bottom-left-radius: 3px;
+}
+.ai-msg.user {
+  align-self: flex-end;
+  background: #15803d;
+  color: #ffffff;
+  border-bottom-right-radius: 3px;
+}
+.ai-wa-action {
+  display: inline-block;
+  margin-top: 7px;
+  background: #25D366;
+  color: #ffffff !important;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 12px;
+  padding: 6px 11px;
+  border-radius: 16px;
+}
+.ai-input-row {
+  display: flex;
+  gap: 6px;
+  padding: 10px;
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+}
+.ai-input-row input {
+  flex: 1;
+  padding: 9px 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 13.5px;
+}
+.ai-send-btn {
+  background: #15803d;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 0 14px;
+  font-weight: bold;
+  font-size: 13px;
+  cursor: pointer;
+}
+.ai-send-btn:hover {
+  background: #14532d;
+}
+
 footer {
   background: #14532d;
   color: white;
@@ -762,10 +926,40 @@ footer {
 <p id="footerTagline">Tunakuza Leo, Tunakijanisha Kesho</p>
 </footer>
 
+<!-- Floating AI Assistant -->
+<button type="button" class="ai-fab" id="aiFabBtn" onclick="toggleAiChat()" aria-label="AI Assistant">
+  <span>🤖</span>
+  <span id="aiFabLabel">AI Msaidizi</span>
+</button>
+
+<div class="ai-chat-panel" id="aiChatPanel" role="dialog" aria-label="GreenGrow AI Assistant">
+  <div class="ai-chat-header">
+    <div>
+      <div class="ai-header-title" id="aiTitle">GreenGrow AI Msaidizi</div>
+      <div class="ai-header-sub" id="aiSub">Bei • Usafirishaji (15+) • Oda 1,000+ • SUA Morogoro</div>
+    </div>
+    <button type="button" class="ai-close-btn" onclick="toggleAiChat()" aria-label="Funga">&times;</button>
+  </div>
+
+  <div class="ai-quick-prompts" id="aiQuickPrompts">
+    <button type="button" class="ai-chip" onclick="sendQuickPrompt('Bei ya miche ya miembe na parachichi?')">Miembe & Parachichi</button>
+    <button type="button" class="ai-chip" onclick="sendQuickPrompt('Usafirishaji mikoani na punguzo la miche 1000+')">Usafirishaji & Punguzo</button>
+    <button type="button" class="ai-chip" onclick="sendQuickPrompt('Mnapatikana wapi Morogoro?')">Mahali & Simu</button>
+  </div>
+
+  <div class="ai-messages" id="aiMessages"></div>
+
+  <form class="ai-input-row" onsubmit="handleAiSubmit(event)">
+    <input type="text" id="aiInput" placeholder="Uliza kuhusu mche, bei, au oda..." autocomplete="off">
+    <button type="submit" class="ai-send-btn" id="aiSendBtn">Tuma</button>
+  </form>
+</div>
+
 <script>
 const waPhone = "255719284702";
 let currentLang = "sw";
 let activeCategory = "all";
+let aiInitialized = false;
 
 const hamburgerSvg = `
   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
@@ -989,7 +1183,17 @@ const uiText = {
     locationText: "📍 Tunapatikana: SUA na Boma Road, Morogoro Mjini | Simu: 0719 284 702",
     callLabel: "Piga Simu: 0719 284 702",
     emailLabel: "Barua Pepe: dottonoel38@gmail.com",
-    footerTagline: "Tunakuza Leo, Tunakijanisha Kesho"
+    footerTagline: "Tunakuza Leo, Tunakijanisha Kesho",
+    aiFabLabel: "AI Msaidizi",
+    aiTitle: "GreenGrow AI Msaidizi",
+    aiSub: "Bei • Usafirishaji (15+) • Oda 1,000+ • SUA Morogoro",
+    aiPlaceholder: "Uliza kuhusu mche, bei, au oda...",
+    aiSend: "Tuma",
+    aiGreeting: "Habari! Mimi ni AI Msaidizi wa GreenGrow Nursery. Unaweza kuniuliza kuhusu mche wowote (mfano: embe, papai, dragon fruit, parachichi, migomba, viungo, mbao, maua), bei, usafirishaji wa miche 15+, punguzo la miche 1,000+, au mahali tulipo Morogoro.",
+    aiWaCta: "Endelea WhatsApp",
+    aiChip1: "Miembe & Parachichi",
+    aiChip2: "Usafirishaji & Punguzo",
+    aiChip3: "Mahali & Simu"
   },
   en: {
     langCode: "en",
@@ -1046,7 +1250,17 @@ const uiText = {
     locationText: "📍 Location: SUA & Boma Road, Morogoro Town | Call: 0719 284 702",
     callLabel: "Call: 0719 284 702",
     emailLabel: "Email: dottonoel38@gmail.com",
-    footerTagline: "Growing Today, Greening Tomorrow"
+    footerTagline: "Growing Today, Greening Tomorrow",
+    aiFabLabel: "AI Assistant",
+    aiTitle: "GreenGrow AI Assistant",
+    aiSub: "Prices • Delivery (15+) • 1,000+ Bulk • SUA Morogoro",
+    aiPlaceholder: "Ask about seedlings, prices, or orders...",
+    aiSend: "Send",
+    aiGreeting: "Hello! I am the GreenGrow Nursery AI Assistant. Ask me about any seedling (mango, papaya, dragon fruit, avocado, banana, spices, timber, ornamentals), prices, 15+ nationwide delivery, 1,000+ bulk discounts, or our Morogoro location.",
+    aiWaCta: "Continue on WhatsApp",
+    aiChip1: "Mango & Avocado",
+    aiChip2: "Shipping & Bulk",
+    aiChip3: "Location & Phone"
   }
 };
 
@@ -1068,8 +1282,118 @@ document.addEventListener("keydown", function(e) {
   if (e.key === "Escape") {
     closeWelcomeModal();
     closeMenu();
+    document.getElementById("aiChatPanel").classList.remove("open");
   }
 });
+
+function toggleAiChat() {
+  const panel = document.getElementById("aiChatPanel");
+  const isOpen = panel.classList.toggle("open");
+  if (isOpen && !aiInitialized) {
+    aiInitialized = true;
+    appendAiMessage("bot", uiText[currentLang].aiGreeting, uiText[currentLang].aiGreeting);
+  }
+  if (isOpen) {
+    document.getElementById("aiInput").focus();
+  }
+}
+
+function appendAiMessage(sender, text, waText) {
+  const box = document.getElementById("aiMessages");
+  const div = document.createElement("div");
+  div.className = `ai-msg ${sender}`;
+  div.textContent = text;
+
+  if (sender === "bot" && waText) {
+    const link = document.createElement("a");
+    link.className = "ai-wa-action";
+    link.href = `https://wa.me/${waPhone}?text=${encodeURIComponent(waText)}`;
+    link.target = "_blank";
+    link.textContent = uiText[currentLang].aiWaCta;
+    div.appendChild(document.createElement("br"));
+    div.appendChild(link);
+  }
+
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+}
+
+function generateAiReply(rawQuestion) {
+  const q = rawQuestion.toLowerCase();
+  const isSw = currentLang === "sw";
+
+  // Check shipping / bulk / discount / delivery / mikoani
+  if (q.includes("usafirish") || q.includes("punguzo") || q.includes("1000") || q.includes("1,000") || q.includes("15") || q.includes("mikoa") || q.includes("ship") || q.includes("bulk") || q.includes("discount") || q.includes("deliver")) {
+    return isSw
+      ? "Tunatuma miche kuanzia miche 15 kwenda mkoa wowote Tanzania (nauli ni juu ya mteja). Kwa oda za makampuni, taasisi, au miradi mikubwa ya miche 1,000+ kuna punguzo maalum!"
+      : "We ship starting from 15 seedlings anywhere in Tanzania (transport paid by buyer). Orders of 1,000+ seedlings for farms, companies, or institutions get a special bulk discount!";
+  }
+
+  // Check location / contact / simu / sua / morogoro
+  if (q.includes("wapi") || q.includes("mahali") || q.includes("sua") || q.includes("morogoro") || q.includes("boma") || q.includes("simu") || q.includes("phone") || q.includes("contact") || q.includes("where") || q.includes("location")) {
+    return isSw
+      ? "Tunapatikana SUA na Boma Road, Morogoro Mjini. Simu / WhatsApp: 0719 284 702 | SMS: 0711 862 916 | Email: dottonoel38@gmail.com."
+      : "We are located at SUA and Boma Road, Morogoro Town. Call / WhatsApp: 0719 284 702 | SMS: 0711 862 916 | Email: dottonoel38@gmail.com.";
+  }
+
+  // Check services / huduma / greenhouse / landscaping / mbolea
+  if (q.includes("huduma") || q.includes("greenhouse") || q.includes("landscape") || q.includes("mandhari") || q.includes("mbolea") || q.includes("ushauri") || q.includes("service")) {
+    return isSw
+      ? "Huduma zetu ni: Ushauri na Ugani wa Kilimo, Ubunifu wa Mandhari (Landscaping), Usambazaji wa Miche (15+ na 1,000+), Ujenzi wa Vitalu Nyumba (Greenhouse), na Uwekaji wa Mbolea."
+      : "Our services include: Agricultural Extension & Advice, Landscape Design, Seedling Supply (15+ & 1,000+ bulk), Greenhouse Installation, and Fertilizer Application.";
+  }
+
+  // Search matching items in catalog
+  const stopWords = ["bei", "ya", "za", "wa", "na", "miche", "mche", "nina", "nahitaji", "kuna", "price", "of", "the", "and", "seedling", "seedlings", "how", "much", "for"];
+  const tokens = q.replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(w => w.length >= 2 && !stopWords.includes(w));
+
+  const matches = catalog.filter(item => {
+    const hay = `${item.nameSw} ${item.nameEn} ${item.cat} ${item.price}`.toLowerCase();
+    return tokens.some(tok => hay.includes(tok));
+  });
+
+  if (matches.length > 0) {
+    const top = matches.slice(0, 5);
+    const listText = top.map(m => `• ${isSw ? m.nameSw : m.nameEn}: ${m.price}`).join("\n");
+    return isSw
+      ? `Hizi ndizo chaguo zilizopatikana kwenye orodha yetu:\n${listText}\n(Usafirishaji unaanzia miche 15+; punguzo maalum kwa 1,000+).`
+      : `Here are matching seedlings from our catalog:\n${listText}\n(Delivery starts at 15+; special bulk discount on 1,000+).`;
+  }
+
+  return isSw
+    ? "Samahani, sijapata jibu la moja kwa moja kwa swali hilo hapa. Unaweza kutuuliza kwa kifupi kwenye WhatsApp yetu (0719 284 702) ili upate msaada wa haraka."
+    : "I couldn't find an exact answer for that here. You can send your question directly on our WhatsApp (0719 284 702) for quick assistance.";
+}
+
+function submitAiQuestion(questionText) {
+  const trimmed = questionText.trim();
+  if (!trimmed) return;
+  appendAiMessage("user", trimmed);
+  const reply = generateAiReply(trimmed);
+  const waMsg = currentLang === "sw"
+    ? `Habari GreenGrow Nursery, swali langu kupitia AI Msaidizi: ${trimmed}`
+    : `Hello GreenGrow Nursery, my question via AI Assistant: ${trimmed}`;
+  appendAiMessage("bot", reply, waMsg);
+}
+
+function handleAiSubmit(e) {
+  e.preventDefault();
+  const input = document.getElementById("aiInput");
+  submitAiQuestion(input.value);
+  input.value = "";
+}
+
+function sendQuickPrompt(promptText) {
+  const panel = document.getElementById("aiChatPanel");
+  if (!panel.classList.contains("open")) {
+    panel.classList.add("open");
+    if (!aiInitialized) {
+      aiInitialized = true;
+      appendAiMessage("bot", uiText[currentLang].aiGreeting, uiText[currentLang].aiGreeting);
+    }
+  }
+  submitAiQuestion(promptText);
+}
 
 function formatTsh(num) {
   return "TSh " + num.toLocaleString("en-US");
@@ -1265,6 +1589,19 @@ function applyLanguage(lang) {
   document.getElementById("callBtn").textContent = t.callLabel;
   document.getElementById("emailBtn").textContent = t.emailLabel;
   document.getElementById("footerTagline").textContent = t.footerTagline;
+
+  document.getElementById("aiFabLabel").textContent = t.aiFabLabel;
+  document.getElementById("aiTitle").textContent = t.aiTitle;
+  document.getElementById("aiSub").textContent = t.aiSub;
+  document.getElementById("aiInput").placeholder = t.aiPlaceholder;
+  document.getElementById("aiSendBtn").textContent = t.aiSend;
+
+  const chips = document.querySelectorAll("#aiQuickPrompts .ai-chip");
+  if (chips.length >= 3) {
+    chips[0].textContent = t.aiChip1;
+    chips[1].textContent = t.aiChip2;
+    chips[2].textContent = t.aiChip3;
+  }
 
   renderProducts();
 }
